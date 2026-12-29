@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "pantry",
+  "revision": 1,
+  "author": "FastPath contributors",
+  "license": "MIT",
+  "language": "en",
+  "rules": [
+    {"id":"pantry.count","intent":"grocy.stock","sentence":"pantry count for {product}"},
+    {"id":"pantry.basket","intent":"grocy.list","sentence":"(read|show) my market checklist"}
+  ]
+}

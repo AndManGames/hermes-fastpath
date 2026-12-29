@@ -1,0 +1,21 @@
+# Merge under the existing plugins/entries mapping, do not replace the file.
+plugins:
+  entries:
+    hermes-fastpath:
+      settings:
+        options:
+          enabled: true
+          platforms: [gadget]
+          languages: [de, en]
+          integrations: [grocy, clock, calculator]
+          # senders: ["example-device"]
+          # chats: ["example-chat"]
+          # intents: [grocy.list, grocy.stock, clock.time, calculator.calculate]
+          # timezone: UTC
+          # list_id: 3   # replace with a verified shopping_lists ID
+          # aliases: {Hafermilch: 42}  # product ID, not list row ID
+          timeout: 2
+          writes: false
+          verbose: false
+          diagnostics: false  # Alpha.2+: reason codes only, no transcripts
+          metrics: false

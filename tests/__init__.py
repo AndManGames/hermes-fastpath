@@ -1,0 +1,1 @@
+"""Synthetic FastPath test fixtures."""

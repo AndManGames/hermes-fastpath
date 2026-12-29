@@ -1,0 +1,27 @@
+[project]
+name = "hermes-fastpath"
+version = "0.1.0a4"
+description = "Deterministic bilingual intent routing for Hermes Agent"
+requires-python = ">=3.11,<3.15"
+license = "MIT"
+dependencies = ["tzdata>=2025.1,<2028; sys_platform == 'win32'"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["plugin/hermes-fastpath", ".", "tools"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+explicit_package_bases = true
+mypy_path = "plugin/hermes-fastpath"
+files = ["plugin/hermes-fastpath/fastpath"]

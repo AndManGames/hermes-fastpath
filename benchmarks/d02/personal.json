@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "personal",
+  "revision": 1,
+  "language": "en",
+  "rules": [
+    {"id":"personal.checklist","intent":"grocy.list","sentence":"(read|show) my pantry checklist"}
+  ]
+}

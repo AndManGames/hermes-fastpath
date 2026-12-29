@@ -1,0 +1,15 @@
+name: hermes-fastpath
+label: Hermes FastPath
+version: 0.1.0-alpha.4
+description: Read-only deterministic English and German clock, arithmetic and Grocy replies for admitted gateway messages.
+author: Hermes FastPath contributors
+license: MIT
+requires_hermes: ">=1.1.1"
+optional_env:
+  - name: GROCY_URL
+    description: Operator-trusted Grocy base URL without /api
+  - name: GROCY_API_KEY
+    description: Grocy API credential
+provides_hooks:
+  - post_gateway_admission
+  - pre_llm_call
