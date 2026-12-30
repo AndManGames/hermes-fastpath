@@ -2,39 +2,28 @@
 
 <p align="center">
   <a href="https://github.com/AndManGames/hermes-fastpath/actions/workflows/ci.yml"><img alt="CI on main" src="https://github.com/AndManGames/hermes-fastpath/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/AndManGames/hermes-fastpath/releases"><img alt="First public alpha" src="https://img.shields.io/badge/release-alpha-8250df"></a>
-  <a href="../GUIDE.md"><img alt="Python 3.11 to 3.14" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-27669c"></a>
+  <a href="https://github.com/AndManGames/hermes-fastpath/releases/tag/v0.1.0-alpha.4"><img alt="Prerelease v0.1.0-alpha.4" src="https://img.shields.io/badge/release-v0.1.0--alpha.4-8250df"></a>
+  <a href="../GUIDE.md"><img alt="Standalone Python 3.11 to 3.14" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-27669c"></a>
   <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-087965"></a>
 </p>
 
-**Ask [Hermes Agent](https://github.com/NousResearch/hermes-agent) for the time, a calculation or your shopping list.** FastPath handles supported German and English requests without calling the main model. Other questions go to Hermes as usual.
+**Hermes FastPath** is a lightweight command-routing plugin for [Hermes Agent](https://github.com/NousResearch/hermes-agent). Get the time, calculate a percentage or read your shopping list without waiting for the main LLM to choose a tool. **Teach it your own phrases** for supported commands. Other requests continue through Hermes as usual.
 
-[**Try the demo**](#try-the-demo) · [Install](../GUIDE.md) · [How it works](#how-a-request-reaches-fastpath) · [Teach a phrase](#teach-a-phrase) · [Contribute](CONTRIBUTING.md)
+[**Try the demo**](#try-the-demo) · [**Install**](#quick-start) · [Commands](#supported-commands) · [Personal commands](#teach-your-own-phrases) · [Architecture](#how-it-works) · [Benchmarks](#benchmarks) · [Contribute](#contribute)
 
-## Benchmarks
+## Key features
 
-**Voice on a Raspberry Pi 3 Model B.** In one StickS3 session, FastPath handled eight requests with **zero main model calls**. Three other requests went to ordinary Hermes.
+- ⚡ Skip main LLM inference for supported commands.
+- 🎯 Match one complete German or English request against explicit rules.
+- 🛠️ Add personal phrases without training a model.
+- 🪶 Run on a Raspberry Pi 3 with no extra routing service.
+- 🔀 Keep Standard Hermes for everything FastPath doesn't handle.
 
-<p align="center"><img src="assets/voice.svg" width="720" alt="Median response ready: FastPath 1.67 s, fallback 8.85 s. First audio file ready: FastPath 3.66 s, fallback 11.74 s."></p>
-
-Timing starts when the gateway receives the request. An audio file is not audible playback. The two groups asked different questions, so these medians **do not measure a speedup**. [What matched and what didn't](#field-results)
-
-**How long does recognition take?** With the rules already loaded, 95% of the measured lookups took less than one millisecond on both machines. This is just the decision step, not the time to answer.
-
-<p align="center"><img src="assets/recognition.svg" width="720" alt="Warm recognition p95: 43.8 microseconds on Windows x64 and 603.5 microseconds on a Raspberry Pi 3 Model B."></p>
-
-<details>
-<summary>Reproduce the recognition benchmark</summary>
-
-From a repository checkout, run `python -IB benchmarks/d03/perf.py`. The default workload repeats 14 synthetic inputs 500 times with 3,033 compiled entries. No gateway, network, Grocy, speech processing or action execution is timed.
-
-Windows x64, CPython 3.14.10: median of three runs' 95th percentiles. Raspberry Pi 3 Model B, ARM64, CPython 3.14.9: one run. These figures describe the tested machines, not a desktop voice trial or a latency guarantee.
-
-</details>
+**On a Raspberry Pi 3**, warm recognition took less than 1 ms at the 95th percentile. In a separate voice trial, eight FastPath replies were ready in a median of **1.67 s**. [What we measured](#benchmarks)
 
 ## Try the demo
 
-From a **repository checkout**, run this with Python 3.11–3.14. No Hermes profile, API key, model or Grocy server required.
+From a **repository checkout**, run these three fixed examples with Python 3.11–3.14. No Hermes installation, API key, Grocy or network needed.
 
 ```console
 $ python -IB .github/demo.py
@@ -46,18 +35,22 @@ Why is the sky blue?
   → No match. Leave to Hermes.
 ```
 
-The demo checks three fixed examples in memory. Only the arithmetic runs. It doesn't send the last question anywhere.
+The calculator **executes** the first request. The second **matches** the clock rule without reading the time. The third **doesn't match** and would continue through Hermes in a gateway. The demo sends nothing.
+
+## Quick start
+
+**[Download v0.1.0-alpha.4](https://github.com/AndManGames/hermes-fastpath/releases/tag/v0.1.0-alpha.4) · [Installation guide](../GUIDE.md#verify-first)**
+
+Tested with Hermes Agent v1.1.1, SDK 0.1.0-beta and Gadget. Standalone: CPython 3.11–3.14. Full Windows host checks: 3.14.
+
+1. Download `hermes-fastpath-0.1.0-alpha.4.zip` and `SHA256SUMS`, not GitHub's generated source archives. Verify the checksum **before extracting**.
+2. Follow the guide to select a private profile, stop Hermes, verify backups, install, enable and restart. It also defines the `fp` shell shortcut.
+3. Try **What time is it?** and **What is 20% of 80?** on an admitted device. Grocy is optional.
 
 > [!IMPORTANT]
-> **Read-only applies to FastPath, not to Hermes.** A miss or failed read can reach the model and its tools with their own permissions. Hermes can also check provider availability *before* FastPath runs. A hit skips main inference; it doesn't make the gateway offline. [Security and privacy](../SECURITY.md)
+> **Only FastPath is read-only.** A miss or failed read can reach the model and tools with their own permissions. Hermes prepares the provider first, so a quota limit can stop even a clock request. This is not an offline gateway. [Security and privacy](../SECURITY.md)
 
-## How a request reaches FastPath
-
-<p align="center"><img src="assets/route.svg" width="720" alt="Hermes admits the request and prepares the provider before FastPath. A successful read or local refusal skips main inference. Misses and failed reads return to ordinary Hermes. Hermes delivers the reply."></p>
-
-FastPath checks **one complete request** before inference. A supported read or an explicit refusal can end the turn with `BlockTurn`. On a miss, Hermes receives the original input. Matched wording can be withheld from history while the assistant's reply, including a private list, remains visible.
-
-## Six things you can ask
+## Supported commands
 
 | Command | English | Deutsch |
 | --- | --- | --- |
@@ -68,49 +61,85 @@ FastPath checks **one complete request** before inference. A supported read or a
 | Shopping list | Read my shopping list. | Was steht auf meiner Einkaufsliste? |
 | Stock | How much milk do we have in stock? | Wie viel Milch haben wir auf Lager? |
 
-**Start with the clock and calculator.** For a real gateway, use the [release ZIP and checksum](https://github.com/AndManGames/hermes-fastpath/releases), not GitHub's generated source archives. [Verify, back up and install](../GUIDE.md#verify-first) with the gateway stopped. The guide defines the `fp` shell shortcut. Target: Hermes Agent v1.1.1, SDK 0.1.0-beta and Gadget.
+**Optional Grocy reads** may use the network. A list read speaks **all open items** on one configured list. Stock needs one current, unambiguous product. Keep the catalog name when switching languages, or [review an alias](../GUIDE.md#configuration). A paired device doesn't identify the speaker. Others may hear the reply.
 
-**Grocy is optional.** A list read speaks **all open items** on one configured list. Stock needs one current, unambiguous product. Keep the catalog name when switching languages, or [review an alias](../GUIDE.md#configuration). A paired device doesn't identify the speaker. Replies can be heard by others and retained in conversation history.
+## Teach your own phrases
 
-## Teach a phrase
+The examples above use built-in rules. A personal **Command Pack** groups your own alternatives for existing commands. If speech recognition joins two words, teach both forms explicitly. In Bash, use the guide's `fp` shortcut with a private test profile and no pending edits:
 
-Speech recognition sometimes joins two words. Instead of guessing where to split them, teach exactly the two forms you want. In a private test profile with no pending edits:
-
-```sh
-fp teach --language de --pack clockdemo --id clockdemo.announce --intent clock.time --sentence "(Wanduhr ansagen|Wanduhransagen)" --save
+```bash
+fp teach --language de \
+  --pack clockdemo \
+  --id clockdemo.announce \
+  --intent clock.time \
+  --save --sentence \
+  "(Wanduhr ansagen|Wanduhransagen)"
 fp explain --voice "Wanduhransagen"
 fp validate
 fp diff
 ```
 
-This saves a **draft**. Check that `fp test --voice "Wanduhr nicht ansagen"` still abstains (exit 1). Review the changes, run `fp activate`, then drain and reload Hermes. `fp rollback` and another reload undo the selection. [Command Packs guide](../GUIDE.md#personal-command-packs)
+This saves a **draft**. Check that `fp test --voice "Wanduhr nicht ansagen"` still finds no match (exit 1). Review the diff, run `fp activate`, then drain and reload Hermes. To undo, run `fp rollback` and reload again.
 
-## Field results
+Keep sensitive phrases out of shell history with interactive `fp teach` and `fp test --stdin`. [Command Packs and recovery](../GUIDE.md#personal-command-packs)
 
-One operator tested the alpha on a Raspberry Pi 3 Model B with a StickS3. **All eleven replies were correct and heard once** according to the operator. Three came from ordinary Hermes. Those are not FastPath hits.
+## How it works
 
-| Follow-up trial | FastPath handled |
+<p align="center"><img src="assets/route.svg" width="720" alt="Hermes checks access and processes input. Provider preparation can stop the request before FastPath. FastPath checks rules and policy. A read or explicit refusal skips main LLM inference. Misses and failed reads continue unchanged through Standard Hermes. Hermes delivers both paths' replies."></p>
+
+A successful read or an explicit local refusal ends the turn with `BlockTurn`. A refusal is **not** a successful read. Otherwise Standard Hermes receives the original input. Matched wording can be withheld from history while the assistant's reply, including a private list, remains visible.
+
+## Benchmarks
+
+### Real-world voice latency
+
+One StickS3 session on a Raspberry Pi 3 Model B (Alpha.4 RC2). Eight FastPath executions used **no main LLM inference**. Three different requests went through Standard Hermes. **Not a controlled speedup comparison.**
+
+<p align="center"><img src="assets/voice.svg" width="720" alt="Median response ready: FastPath (n=8) 1.67 s, Standard Hermes (n=3) 8.85 s. First audio file ready: 3.66 s and 11.74 s, respectively. Different requests."></p>
+
+Timing starts at gateway receipt. The first audio file being ready measures neither audible playback nor speech completion. [Proposed controlled comparison](https://github.com/AndManGames/hermes-fastpath/issues/2)
+
+### Recognition microbenchmark
+
+**Warm recognition p95** means that, with rules already loaded, 95% of measured recognition operations completed within the indicated time. This is not the time to answer.
+
+<p align="center"><img src="assets/recognition.svg" width="720" alt="Warm recognition p95 only: Windows x64 43.8 µs; Raspberry Pi 3 Model B 603.5 µs. Both below one millisecond."></p>
+
+<details>
+<summary>Reproduce the recognition benchmark</summary>
+
+From a checkout, run `python -IB benchmarks/d03/perf.py`. The default workload repeats 14 synthetic inputs 500 times with 3,033 compiled entries. No gateway, network, Grocy, speech processing or action execution is timed.
+
+Alpha.4 RC2: Windows x64, CPython 3.14.10, **43.8 µs** (median of three runs' 95th percentiles). Raspberry Pi 3 Model B, ARM64, CPython 3.14.9, **603.5 µs** (one run, 603.488 µs before rounding). No desktop voice trial or latency guarantee.
+
+</details>
+
+### Recognition coverage
+
+One operator reported **all eleven replies correct and heard once** in the RC2 session. Three came from Standard Hermes and don't count as FastPath successes.
+
+| Follow-up trial | Successful FastPath executions |
 | --- | ---: |
 | New spontaneous questions, first pass | 2 of 3 |
 | Previously missed goals, asked again | 2 of 4 |
 | Documented controls | 2 of 2 |
 | Taught phrase, joined by speech recognition | 1 of 1 |
+| Extra German calculation | 1 of 1 |
 
-An extra German calculation also worked. That brings the total to the eight hits shown in the [timing charts](#benchmarks).
+Both default rule revisions made the same decisions in replay. The personal alternative enabled the joined form. These targeted trials don't establish a general recognition rate. In RC1, only **4 of 10** spontaneous attempts were confirmed hits; one lacked a separate trace. The historical 85% language goal was **not met**. [First attempts, retests and synthetic results](../README.md#known-limitations)
 
-<details>
-<summary>What the numbers do and don't show</summary>
+## Known limitations
 
-The two default language revisions made the same decisions in replay. The explicitly taught phrase made the difference for the joined form. These small, different sets of questions don't establish a speedup or a general recognition rate. The historical 85% language goal was missed. Unfamiliar wording, combined questions and ambiguous products can still fall through.
+Ask for one thing at a time. Unfamiliar wording, combined questions and ambiguous products can still miss. Recognizing a stock question doesn't mean the product will resolve. FastPath can't write data or dispatch arbitrary tools. [Troubleshooting](../GUIDE.md#troubleshooting)
 
-For the earlier trial and synthetic results, see the [archive README](../README.md#known-limitations). For speech, provider or installation problems, see [troubleshooting](../GUIDE.md#troubleshooting).
+## Roadmap
 
-</details>
+Possible directions, not commitments: broader phrase coverage, easier teaching with more Command Pack examples, clearer diagnostics, investigation of earlier interception in Hermes and [controlled performance testing](https://github.com/AndManGames/hermes-fastpath/issues/2).
 
-## Help with the next phrase
+## Contribute
 
-A useful contribution can be just **two invented sentences**: one that should match and one similar sentence that must not. Please keep transcripts, logs, shopping lists and identifying details private.
+[Suggest a phrase](https://github.com/AndManGames/hermes-fastpath/issues/new?template=phrase.yml) with **two invented sentences**: one that should match and one similar sentence that must not. Keep real transcripts, logs, shopping lists and household details private.
 
-[Suggest a phrase](https://github.com/AndManGames/hermes-fastpath/issues/new?template=phrase.yml) · [Report a bug](https://github.com/AndManGames/hermes-fastpath/issues/new?template=bug.yml) · [Get help](SUPPORT.md) · [Contributor guide](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+[Report a bug](https://github.com/AndManGames/hermes-fastpath/issues/new?template=bug.yml) · [Get help](SUPPORT.md) · [Contributor guide](CONTRIBUTING.md) · [Report a security issue privately](../SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
 [MIT](../LICENSE) · [Release notes](../CHANGELOG.md) · Independent community plugin, not affiliated with or endorsed by Nous Research.

@@ -33,7 +33,7 @@ def test_all_documented_routes_in_both_languages():
         "grocy.list",
         "grocy.stock",
     ]
-    table = README.split("## Six things you can ask")[1].split("\n\n")[1]
+    table = README.split("## Supported commands")[1].split("\n\n")[1]
     for row, intent in zip(table.splitlines()[2:], intents, strict=True):
         _, _, english, german, _ = row.split("|")
         for lang, sentence in (("en", english.strip()), ("de", german.strip())):
@@ -43,7 +43,7 @@ def test_all_documented_routes_in_both_languages():
 
 
 def test_local_links_and_issue_forms():
-    for doc in HERE.glob("*.md"):
+    for doc in [*HERE.glob("*.md"), HERE.parent / "README.md"]:
         text = doc.read_text(encoding="utf-8")
         for url in re.findall(r'\]\(([^ )]+)\)|(?:src|href)="([^"]+)"', text):
             link = url[0] or url[1]
@@ -52,7 +52,7 @@ def test_local_links_and_issue_forms():
             if link.startswith("https://"):
                 continue
             path, _, anchor = link.partition("#")
-            target = (HERE / path).resolve() if path else doc
+            target = (doc.parent / path).resolve() if path else doc
             assert target.is_relative_to(HERE.parent) and target.exists(), link
             if anchor:
                 headings = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.M)

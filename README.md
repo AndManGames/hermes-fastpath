@@ -2,11 +2,11 @@
 
 **Skip the LLM. Not the intelligence.**
 
-Ask for the time, calculate a percentage or read a shopping list without waiting for a model to pick a tool. FastPath is an independent, configurable command-routing plugin for Hermes Agent. It recognizes whole German and English commands locally. It is an **alpha**, not a general language model or a replacement for Hermes, speech recognition or TTS.
+Ask for the time, calculate a percentage or read a shopping list without waiting for a model to pick a tool. FastPath is an independent, configurable command-routing plugin for Hermes Agent. It matches whole German and English commands against built-in rules and phrases you explicitly teach. It is an **alpha**, not a general language model or a replacement for Hermes, speech recognition or TTS.
 
-**What “skip” means:** a successful FastPath hit skips main model inference and spends no inference tokens on that answer. It does **not** make Hermes offline. In the tested Hermes gateway, an exhausted model-provider quota stopped a transcribed request **before** the plugin ran. The host can still use network services, auxiliary models and later conversation history.
+**What “skip” means:** a successful FastPath execution skips main LLM inference and spends no inference tokens on that answer. It does **not** make Hermes offline. In the tested Hermes gateway, an exhausted model-provider quota stopped a transcribed request **before** the plugin ran. The host can still use network services, auxiliary models and later conversation history.
 
-**Read-only applies to FastPath alone.** A miss, disabled command, missing admission, failed read or unavailable plugin can reach ordinary Hermes with the original input, including tools and MCP integrations with their own permissions. Restrict those separately. A device is not a verified speaker. Read [Security](SECURITY.md) before enabling private reads.
+**Read-only applies to FastPath alone.** A miss, disabled command, missing admission, failed read or unavailable plugin can reach Standard Hermes with the original input, including tools and MCP integrations with their own permissions. Restrict those separately. A device is not a verified speaker. Read [Security](SECURITY.md) before enabling private reads.
 
 | Capability | Deutsch | English |
 |---|---|---|
@@ -30,20 +30,20 @@ Hermes admission + input processing (including STT for voice)
          /          |           \
    unique read    sealed       other / failed read
          |        refusal              |
-   local or GET     |           ordinary Hermes
+   local or GET     |           Standard Hermes
          |          |           model and tools
          +----------+------------------+
                     |
           Hermes delivery (may use TTS)
 ```
 
-A successful read or recognized refusal returns an SDK `BlockTurn`, skipping the main inference loop. Unsupported commands are not rewritten. In disposable Hermes tests later model requests included a withheld placeholder instead of the matched user wording **and the actual assistant reply**. That can include private inventory. This is not a promise of zero network traffic or history erasure.
+A successful read or an explicit local refusal returns an SDK `BlockTurn` with no main LLM inference. A refusal is not a successful read. **Fallback** means that FastPath does not handle the request and the original request continues through the standard Hermes processing path. Unsupported commands are not rewritten. In disposable Hermes tests later model requests included a withheld placeholder instead of the matched user wording **and the actual assistant reply**. That can include private inventory. This is not a promise of zero network traffic or history erasure.
 
 ## Quick start
 
-Target: Hermes Agent v1.1.1, SDK 0.1.0-beta, Gadget. Tested offline on Windows x64 (both isolation modes, CPython 3.14); standalone runtime and CLI target CPython 3.11–3.14. An earlier candidate ran on Linux ARM64; see the scope of the field observations below. No new runtime service. The package is a source ZIP, not a pip distribution.
+Target: Hermes Agent v1.1.1, SDK 0.1.0-beta, Gadget. Tested offline on Windows x64 (both isolation modes, CPython 3.14); standalone runtime and CLI target CPython 3.11–3.14. Alpha.4 candidates ran on Linux ARM64; see the scope of the field observations below. No new runtime service. The package is a source ZIP, not a pip distribution.
 
-1. Follow [Install and operate](GUIDE.md) to verify the ZIP, bind `fp` to one profile and install with Hermes stopped. Enable `hermes-fastpath`, restart deliberately and ask **Wie spät ist es?** on an admitted device.
+1. Follow [Install and operate](GUIDE.md#verify-first) to verify the [release ZIP and checksum](https://github.com/AndManGames/hermes-fastpath/releases/tag/v0.1.0-alpha.4), bind `fp` to one profile, stop Hermes, verify backups and install. Enable `hermes-fastpath`, restart deliberately and ask **Wie spät ist es?** on an admitted device.
 2. In your private shell, preview and teach another way to ask. These commands do not call Hermes, a model or Grocy:
 
 ```text
@@ -69,14 +69,32 @@ A provider outage or quota limit can stop a request before the hook. A zero call
 
 One operator, StickS3, Raspberry Pi 3 Model B, Debian Trixie ARM64, Python 3.14.9, Hermes Agent v1.1.1 / SDK 0.1.0-beta and Gadget 0.7.0:
 
-- **Spontaneous:** 4 confirmed hits in 10 reported attempts, five ordinary fallbacks and one request without a separate gateway trace. A correct answer from ordinary Hermes is not a FastPath hit.
-- **Documented:** the right intent was recognized on all 12 requests (six commands in two languages), 11 handled on the first attempt. A translated product name did not resolve; ordinary Hermes then hit a provider limit. A repeat stopped before FastPath. After quota reset, using the catalog name brought the total to 12/12 including retests.
-- **Taught:** 2/3 first pass, 3/3 after repeating a phrase whose words had been joined by STT. All three intentional fallbacks reached ordinary Hermes. The operator reported correct answers and single playback apart from the noted exceptions, and found the speed sufficient for everyday use.
+- **Spontaneous:** 4 confirmed hits in 10 reported attempts, five Standard Hermes turns and one request without a separate gateway trace. A correct answer from Standard Hermes is not a FastPath hit.
+- **Documented:** the right intent was recognized on all 12 requests (six commands in two languages), 11 handled on the first attempt. A translated product name did not resolve; Standard Hermes then hit a provider limit. A repeat stopped before FastPath. After quota reset, using the catalog name brought the total to 12/12 including retests.
+- **Taught:** 2/3 first pass, 3/3 after repeating a phrase whose words had been joined by STT. All three intentional non-matches reached Standard Hermes. The operator reported correct answers and single playback apart from the noted exceptions, and found the speed sufficient for everyday use.
 - **19 confirmed hits** across the session and repeats, zero main inference calls on those hits. Median from gateway receipt: **1.59 s to response ready, 3.47 s to first audio file**, not to playback or end of speech. Observational timings, not a controlled comparison or representative accuracy estimate.
 
-### Offline measurements
+### Follow-up field trial (Alpha.4 RC2)
 
-Windows x64, CPython 3.14.10: **43.8 µs warm recognition p95** (median of three processes, 14 mixed synthetic inputs × 500, default snapshot). The earlier RC1 ARM64 recognition-only p95 was **0.602 ms**. Neither includes gateway, Grocy, STT, TTS, network or playback. Reproduce the local workload with `python -IB benchmarks/d03/perf.py`.
+One operator, StickS3 and Raspberry Pi 3 Model B. Successful FastPath executions: 2/3 new spontaneous questions on first attempt, 2/4 earlier problem goals, 2/2 controls, 1/1 taught joined form and one extra German calculation. Both default revisions made identical decisions in replay; the joined form needed the personal rule. The operator reported all eleven answers correct and heard once, including three from Standard Hermes.
+
+| From gateway receipt, median | Response ready | First audio file ready | Total main LLM calls |
+| --- | ---: | ---: | ---: |
+| FastPath (n=8) | 1.6665 s | 3.659 s | 0 |
+| Standard Hermes (n=3) | 8.853 s | 11.743 s | 6 |
+
+Different requests, not a paired comparison. File readiness measures neither audible playback nor speech completion. Do not pool these timings or coverage counts with RC1.
+
+### Recognition microbenchmark
+
+Warm recognition p95: with rules loaded, 95% of measured recognition operations completed within this time. Alpha.4 RC2, default snapshot (3,033 expansions), 14 mixed synthetic inputs × 500:
+
+- Windows x64, CPython 3.14.10: **43.8 µs** (median of three processes' p95 values).
+- Raspberry Pi 3 Model B, ARM64, CPython 3.14.9: **603.5 µs** (603.488 µs, one isolated run). The earlier RC1 ARM64 p95 was **0.602 ms**.
+
+Reproduce with `python -IB benchmarks/d03/perf.py`. This excludes gateway, network, Grocy, action execution, speech processing and playback.
+
+### Synthetic recognition coverage
 
 Historical synthetic regression results (exact target hits; the current resource update did not change these counts):
 
