@@ -1,25 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="238" viewBox="0 0 720 238" role="img" aria-labelledby="title desc">
-  <title id="title">Warm command recognition only, 95th percentile</title>
-  <desc id="desc">Windows x64: 43.8 microseconds. Raspberry Pi 3 Model B: 603.5 microseconds. No gateway, audio, network or action time.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-labelledby="title desc">
+  <title id="title">Command recognition latency — p95</title>
+  <desc id="desc">With rules loaded, 95% of recognition operations completed within 43.8 microseconds on Windows x64 and 603.5 microseconds on Raspberry Pi 3 Model B. This is not response latency.</desc>
   <defs>
     <linearGradient id="sky" x2="1" y2=".5"><stop stop-color="#0c1428"/><stop offset="1" stop-color="#10253c"/></linearGradient>
-    <linearGradient id="signal"><stop stop-color="#58e7c2"/><stop offset="1" stop-color="#61ceff"/></linearGradient>
   </defs>
-  <rect width="720" height="238" rx="20" fill="url(#sky)"/>
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="23" fill="#d5e6f7">
-    <text x="30" y="47" fill="#f4f8ff" font-size="26" font-weight="700">Recognition only</text>
-    <text x="690" y="46" font-size="20" text-anchor="end" fill="#a9c2db">Warm p95 · lower is better</text>
-    <path d="M204 72v99M308 72v99M412 72v99M516 72v99" stroke="#354d67" stroke-width="1.5"/>
-    <rect x="204" y="87" width="364" height="18" rx="5" fill="#223952"/>
-    <rect x="204" y="139" width="364" height="18" rx="5" fill="#223952"/>
-    <rect x="204" y="87" width="22.776" height="18" rx="5" fill="url(#signal)"/>
-    <rect x="204" y="139" width="313.814" height="18" rx="5" fill="url(#signal)"/>
-    <text x="30" y="104">Windows x64</text><text x="30" y="156">Raspberry Pi 3</text>
-    <g text-anchor="end" font-weight="700" font-size="24" fill="#67e7d6">
-      <text x="690" y="104">43.8 µs</text><text x="690" y="156">603.5 µs</text>
+  <rect width="720" height="320" rx="20" fill="url(#sky)"/>
+  <path d="M360 78v104M30 245H690" stroke="#46617c" stroke-width="2"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" font-size="25" fill="#d5e6f7">
+    <text x="360" y="49" font-size="32" font-weight="700" fill="#f4f8ff">Command recognition latency — p95</text>
+    <text x="180" y="106">Windows x64</text><text x="540" y="106">Raspberry Pi 3</text>
+    <g font-size="50" fill="#67e7d6" font-weight="700">
+      <text x="180" y="166">0.044 ms</text><text x="540" y="166">0.6035 ms</text>
     </g>
-    <g font-size="20" fill="#aac5df" text-anchor="middle">
-      <text x="204" y="207">0 µs</text><text x="308" y="207">200 µs</text><text x="412" y="207">400 µs</text><text x="516" y="207">600 µs</text>
+    <text x="360" y="222" font-weight="600">Sub-millisecond recognition on both tested systems</text>
+    <g fill="#bed4eb" font-size="22">
+      <text x="360" y="274">Recognition only. Excludes speech processing, networking,</text>
+      <text x="360" y="302">integration calls and action execution.</text>
     </g>
   </g>
 </svg>
