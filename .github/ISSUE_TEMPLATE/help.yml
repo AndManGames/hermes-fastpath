@@ -1,0 +1,23 @@
+name: Ask for help
+description: Ask a setup or usage question in English or German.
+title: '[Help] '
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read the [guide](https://github.com/AndManGames/hermes-fastpath/blob/main/GUIDE.md) first. Do not share logs, configuration files, private text, addresses, credentials or screenshots. Report vulnerabilities privately.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where are you stuck?
+      options: [Installation, Configuration, Recognition, Teaching, Recovery, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do?
+      description: Mention versions and describe the last successful step, using synthetic data only.
+    validations:
+      required: true

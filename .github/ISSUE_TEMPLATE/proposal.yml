@@ -1,0 +1,27 @@
+name: Propose an improvement
+description: Discuss a change to the alpha, documentation or developer experience.
+title: '[Idea] '
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Use invented examples only, never raw logs or household data. Security issues belong in private reporting.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Tell us who would benefit and what you have already tried.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change and limits
+      description: What should stay unchanged? The current alpha supports six read-only actions.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: How could we test it safely?
+      description: Consider privacy, wrong matches and fallback behavior.

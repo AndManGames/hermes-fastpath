@@ -1,0 +1,10 @@
+{
+  "name": "main: only the repository owner via PR",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["refs/heads/main"], "exclude": [] } },
+  "bypass_actors": [
+    { "actor_type": "User", "actor_id": 60507629, "bypass_mode": "pull_request" }
+  ],
+  "rules": [{ "type": "update" }]
+}
