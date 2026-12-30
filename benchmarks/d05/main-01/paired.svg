@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1050" role="img" viewBox="0 0 960 1050" aria-labelledby="title desc">
+<title id="title">Gateway text latency · all assigned pairs</title><desc id="desc">Log scale in milliseconds. One line per pair, in collection order within each family. Lower is faster.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, sans-serif" fill="#132f45">
+<text x="28.00" y="38.00" font-size="23" text-anchor="start" fill="#132f45">Gateway text latency · all assigned pairs</text>
+<text x="28.00" y="66.00" font-size="14" text-anchor="start" fill="#132f45">Log scale in milliseconds. One line per pair, in collection order within each family. Lower is faster.</text>
+<text x="28.00" y="94.00" font-size="14" text-anchor="start" fill="#00745e">● A  FastPath enabled</text>
+<text x="240.00" y="94.00" font-size="14" text-anchor="start" fill="#af4508">■ B  Standard Hermes</text>
+<text x="480.00" y="94.00" font-size="14" text-anchor="start" fill="#132f45">Hollow = incorrect   /   × = no latency</text>
+<path d="M175.00,140.00 L175.00,1010.00" stroke="#d7e1e9" stroke-width="1"/>
+<text x="175.00" y="130.00" font-size="13" text-anchor="middle" fill="#132f45">100</text>
+<path d="M284.88,140.00 L284.88,1010.00" stroke="#d7e1e9" stroke-width="1"/>
+<text x="284.88" y="130.00" font-size="13" text-anchor="middle" fill="#132f45">200</text>
+<path d="M430.12,140.00 L430.12,1010.00" stroke="#d7e1e9" stroke-width="1"/>
+<text x="430.12" y="130.00" font-size="13" text-anchor="middle" fill="#132f45">500</text>
+<path d="M540.00,140.00 L540.00,1010.00" stroke="#d7e1e9" stroke-width="1"/>
+<text x="540.00" y="130.00" font-size="13" text-anchor="middle" fill="#132f45">1,000</text>
+<path d="M649.88,140.00 L649.88,1010.00" stroke="#d7e1e9" stroke-width="1"/>
+<text x="649.88" y="130.00" font-size="13" text-anchor="middle" fill="#132f45">2,000</text>
+<path d="M795.12,140.00 L795.12,1010.00" stroke="#d7e1e9" stroke-width="1"/>
+<text x="795.12" y="130.00" font-size="13" text-anchor="middle" fill="#132f45">5,000</text>
+<path d="M905.00,140.00 L905.00,1010.00" stroke="#d7e1e9" stroke-width="1"/>
+<text x="905.00" y="130.00" font-size="13" text-anchor="middle" fill="#132f45">10,000</text>
+<text x="28.00" y="157.00" font-size="15" text-anchor="start" fill="#132f45">Time</text>
+<text x="28.00" y="176.00" font-size="12" text-anchor="start" fill="#132f45">10 pairs</text>
+<text x="142.00" y="157.00" font-size="11" text-anchor="end" fill="#132f45">1</text>
+<path d="M746.43,153.00 L833.01,153.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="746.43" cy="151" r="3.5" fill="#00745e" stroke="#00745e"><title>1-time A: 3677.6 ms</title></circle>
+<rect x="830.01" y="152" width="6" height="6" fill="#af4508" stroke="#af4508"><title>1-time B: 6350.0 ms</title></rect>
+<text x="142.00" y="171.00" font-size="11" text-anchor="end" fill="#132f45">2</text>
+<path d="M723.08,167.00 L239.81,167.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="720.08" y="166" width="6" height="6" fill="#af4508" stroke="#af4508"><title>2-time B: 3174.0 ms</title></rect>
+<circle cx="239.81" cy="165" r="3.5" fill="#00745e" stroke="#00745e"><title>2-time A: 150.5 ms</title></circle>
+<text x="142.00" y="185.00" font-size="11" text-anchor="end" fill="#132f45">3</text>
+<path d="M223.94,181.00 L731.45,181.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="223.94" cy="179" r="3.5" fill="#00745e" stroke="#00745e"><title>3-time A: 136.2 ms</title></circle>
+<rect x="728.45" y="180" width="6" height="6" fill="#af4508" stroke="#af4508"><title>3-time B: 3346.0 ms</title></rect>
+<text x="142.00" y="199.00" font-size="11" text-anchor="end" fill="#132f45">4</text>
+<path d="M707.66,195.00 L220.23,195.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="704.66" y="194" width="6" height="6" fill="#af4508" stroke="#af4508"><title>4-time B: 2879.6 ms</title></rect>
+<circle cx="220.23" cy="193" r="3.5" fill="#00745e" stroke="#00745e"><title>4-time A: 133.0 ms</title></circle>
+<text x="142.00" y="213.00" font-size="11" text-anchor="end" fill="#132f45">5</text>
+<path d="M219.04,209.00 L710.03,209.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="219.04" cy="207" r="3.5" fill="#00745e" stroke="#00745e"><title>5-time A: 132.0 ms</title></circle>
+<rect x="707.03" y="208" width="6" height="6" fill="#af4508" stroke="#af4508"><title>5-time B: 2923.0 ms</title></rect>
+<text x="142.00" y="227.00" font-size="11" text-anchor="end" fill="#132f45">6</text>
+<path d="M728.45,223.00 L217.74,223.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="725.45" y="222" width="6" height="6" fill="#af4508" stroke="#af4508"><title>6-time B: 3283.3 ms</title></rect>
+<circle cx="217.74" cy="221" r="3.5" fill="#00745e" stroke="#00745e"><title>6-time A: 130.9 ms</title></circle>
+<text x="142.00" y="241.00" font-size="11" text-anchor="end" fill="#132f45">7</text>
+<path d="M234.85,237.00 L727.49,237.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="234.85" cy="235" r="3.5" fill="#00745e" stroke="#00745e"><title>7-time A: 145.9 ms</title></circle>
+<rect x="724.49" y="236" width="6" height="6" fill="#af4508" stroke="#af4508"><title>7-time B: 3263.5 ms</title></rect>
+<text x="142.00" y="255.00" font-size="11" text-anchor="end" fill="#132f45">8</text>
+<path d="M728.14,251.00 L219.14,251.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="725.14" y="250" width="6" height="6" fill="#af4508" stroke="#af4508"><title>8-time B: 3276.8 ms</title></rect>
+<circle cx="219.14" cy="249" r="3.5" fill="#00745e" stroke="#00745e"><title>8-time A: 132.1 ms</title></circle>
+<text x="142.00" y="269.00" font-size="11" text-anchor="end" fill="#132f45">9</text>
+<path d="M220.29,265.00 L697.65,265.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="220.29" cy="263" r="3.5" fill="#00745e" stroke="#00745e"><title>9-time A: 133.1 ms</title></circle>
+<rect x="694.65" y="264" width="6" height="6" fill="#af4508" stroke="#af4508"><title>9-time B: 2703.4 ms</title></rect>
+<text x="142.00" y="283.00" font-size="11" text-anchor="end" fill="#132f45">10</text>
+<path d="M696.95,279.00 L220.65,279.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="693.95" y="278" width="6" height="6" fill="#af4508" stroke="#af4508"><title>10-time B: 2691.5 ms</title></rect>
+<circle cx="220.65" cy="277" r="3.5" fill="#00745e" stroke="#00745e"><title>10-time A: 133.4 ms</title></circle>
+<text x="28.00" y="314.00" font-size="15" text-anchor="start" fill="#132f45">Date</text>
+<text x="28.00" y="333.00" font-size="12" text-anchor="start" fill="#132f45">10 pairs</text>
+<text x="142.00" y="314.00" font-size="11" text-anchor="end" fill="#132f45">1</text>
+<path d="M736.36,310.00 L222.94,310.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="733.36" y="309" width="6" height="6" fill="#af4508" stroke="#af4508"><title>1-date B: 3451.2 ms</title></rect>
+<circle cx="222.94" cy="308" r="3.5" fill="#00745e" stroke="#00745e"><title>1-date A: 135.3 ms</title></circle>
+<text x="142.00" y="328.00" font-size="11" text-anchor="end" fill="#132f45">2</text>
+<path d="M228.26,324.00 L718.90,324.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="228.26" cy="322" r="3.5" fill="#00745e" stroke="#00745e"><title>2-date A: 139.9 ms</title></circle>
+<rect x="715.90" y="323" width="6" height="6" fill="#af4508" stroke="#af4508"><title>2-date B: 3091.3 ms</title></rect>
+<text x="142.00" y="342.00" font-size="11" text-anchor="end" fill="#132f45">3</text>
+<path d="M713.27,338.00 L237.44,338.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="710.27" y="337" width="6" height="6" fill="#af4508" stroke="#af4508"><title>3-date B: 2983.4 ms</title></rect>
+<circle cx="237.44" cy="336" r="3.5" fill="#00745e" stroke="#00745e"><title>3-date A: 148.3 ms</title></circle>
+<text x="142.00" y="356.00" font-size="11" text-anchor="end" fill="#132f45">4</text>
+<path d="M216.42,352.00 L737.46,352.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="216.42" cy="350" r="3.5" fill="#00745e" stroke="#00745e"><title>4-date A: 129.9 ms</title></circle>
+<rect x="734.46" y="351" width="6" height="6" fill="#af4508" stroke="#af4508"><title>4-date B: 3475.2 ms</title></rect>
+<text x="142.00" y="370.00" font-size="11" text-anchor="end" fill="#132f45">5</text>
+<path d="M730.23,366.00 L228.28,366.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="727.23" y="365" width="6" height="6" fill="#af4508" stroke="#af4508"><title>5-date B: 3320.3 ms</title></rect>
+<circle cx="228.28" cy="364" r="3.5" fill="#00745e" stroke="#00745e"><title>5-date A: 140.0 ms</title></circle>
+<text x="142.00" y="384.00" font-size="11" text-anchor="end" fill="#132f45">6</text>
+<path d="M219.75,380.00 L797.83,380.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="219.75" cy="378" r="3.5" fill="#00745e" stroke="#00745e"><title>6-date A: 132.6 ms</title></circle>
+<rect x="794.83" y="379" width="6" height="6" fill="#af4508" stroke="#af4508"><title>6-date B: 5086.0 ms</title></rect>
+<text x="142.00" y="398.00" font-size="11" text-anchor="end" fill="#132f45">7</text>
+<path d="M719.58,394.00 L223.27,394.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="716.58" y="393" width="6" height="6" fill="#af4508" stroke="#af4508"><title>7-date B: 3104.6 ms</title></rect>
+<circle cx="223.27" cy="392" r="3.5" fill="#00745e" stroke="#00745e"><title>7-date A: 135.6 ms</title></circle>
+<text x="142.00" y="412.00" font-size="11" text-anchor="end" fill="#132f45">8</text>
+<path d="M237.99,408.00 L710.27,408.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="237.99" cy="406" r="3.5" fill="#00745e" stroke="#00745e"><title>8-date A: 148.8 ms</title></circle>
+<rect x="707.27" y="407" width="6" height="6" fill="#af4508" stroke="#af4508"><title>8-date B: 2927.4 ms</title></rect>
+<text x="142.00" y="426.00" font-size="11" text-anchor="end" fill="#132f45">9</text>
+<path d="M704.71,422.00 L231.59,422.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="701.71" y="421" width="6" height="6" fill="#af4508" stroke="#af4508"><title>9-date B: 2826.7 ms</title></rect>
+<circle cx="231.59" cy="420" r="3.5" fill="#00745e" stroke="#00745e"><title>9-date A: 142.9 ms</title></circle>
+<text x="142.00" y="440.00" font-size="11" text-anchor="end" fill="#132f45">10</text>
+<path d="M236.51,436.00 L723.27,436.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="236.51" cy="434" r="3.5" fill="#00745e" stroke="#00745e"><title>10-date A: 147.4 ms</title></circle>
+<rect x="720.27" y="435" width="6" height="6" fill="#af4508" stroke="#af4508"><title>10-date B: 3177.8 ms</title></rect>
+<text x="28.00" y="471.00" font-size="15" text-anchor="start" fill="#132f45">Arithmetic</text>
+<text x="28.00" y="490.00" font-size="12" text-anchor="start" fill="#132f45">10 pairs</text>
+<text x="142.00" y="471.00" font-size="11" text-anchor="end" fill="#132f45">1</text>
+<path d="M222.35,467.00 L584.96,467.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="222.35" cy="465" r="3.5" fill="#00745e" stroke="#00745e"><title>1-arithmetic A: 134.8 ms</title></circle>
+<rect x="581.96" y="466" width="6" height="6" fill="#af4508" stroke="#af4508"><title>1-arithmetic B: 1327.9 ms</title></rect>
+<text x="142.00" y="485.00" font-size="11" text-anchor="end" fill="#132f45">2</text>
+<path d="M600.59,481.00 L217.82,481.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="597.59" y="480" width="6" height="6" fill="#af4508" stroke="#af4508"><title>2-arithmetic B: 1465.5 ms</title></rect>
+<circle cx="217.82" cy="479" r="3.5" fill="#00745e" stroke="#00745e"><title>2-arithmetic A: 131.0 ms</title></circle>
+<text x="142.00" y="499.00" font-size="11" text-anchor="end" fill="#132f45">3</text>
+<path d="M216.15,495.00 L616.57,495.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="216.15" cy="493" r="3.5" fill="#00745e" stroke="#00745e"><title>3-arithmetic A: 129.6 ms</title></circle>
+<rect x="613.57" y="494" width="6" height="6" fill="#af4508" stroke="#af4508"><title>3-arithmetic B: 1621.0 ms</title></rect>
+<text x="142.00" y="513.00" font-size="11" text-anchor="end" fill="#132f45">4</text>
+<path d="M616.55,509.00 L236.53,509.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="613.55" y="508" width="6" height="6" fill="#af4508" stroke="#af4508"><title>4-arithmetic B: 1620.8 ms</title></rect>
+<circle cx="236.53" cy="507" r="3.5" fill="#00745e" stroke="#00745e"><title>4-arithmetic A: 147.4 ms</title></circle>
+<text x="142.00" y="527.00" font-size="11" text-anchor="end" fill="#132f45">5</text>
+<path d="M216.87,523.00 L607.98,523.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="216.87" cy="521" r="3.5" fill="#00745e" stroke="#00745e"><title>5-arithmetic A: 130.2 ms</title></circle>
+<rect x="604.98" y="522" width="6" height="6" fill="#af4508" stroke="#af4508"><title>5-arithmetic B: 1535.5 ms</title></rect>
+<text x="142.00" y="541.00" font-size="11" text-anchor="end" fill="#132f45">6</text>
+<path d="M587.19,537.00 L223.00,537.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="584.19" y="536" width="6" height="6" fill="#af4508" stroke="#af4508"><title>6-arithmetic B: 1346.8 ms</title></rect>
+<circle cx="223.00" cy="535" r="3.5" fill="#00745e" stroke="#00745e"><title>6-arithmetic A: 135.4 ms</title></circle>
+<text x="142.00" y="555.00" font-size="11" text-anchor="end" fill="#132f45">7</text>
+<path d="M226.20,551.00 L626.25,551.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="226.20" cy="549" r="3.5" fill="#00745e" stroke="#00745e"><title>7-arithmetic A: 138.1 ms</title></circle>
+<rect x="623.25" y="550" width="6" height="6" fill="#af4508" stroke="#af4508"><title>7-arithmetic B: 1723.0 ms</title></rect>
+<text x="142.00" y="569.00" font-size="11" text-anchor="end" fill="#132f45">8</text>
+<path d="M598.49,565.00 L225.12,565.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="595.49" y="564" width="6" height="6" fill="#af4508" stroke="#af4508"><title>8-arithmetic B: 1446.2 ms</title></rect>
+<circle cx="225.12" cy="563" r="3.5" fill="#00745e" stroke="#00745e"><title>8-arithmetic A: 137.2 ms</title></circle>
+<text x="142.00" y="583.00" font-size="11" text-anchor="end" fill="#132f45">9</text>
+<path d="M234.07,579.00 L650.76,579.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="234.07" cy="577" r="3.5" fill="#00745e" stroke="#00745e"><title>9-arithmetic A: 145.2 ms</title></circle>
+<rect x="647.76" y="578" width="6" height="6" fill="#af4508" stroke="#af4508"><title>9-arithmetic B: 2011.2 ms</title></rect>
+<text x="142.00" y="597.00" font-size="11" text-anchor="end" fill="#132f45">10</text>
+<path d="M670.99,593.00 L233.35,593.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="667.99" y="592" width="6" height="6" fill="#af4508" stroke="#af4508"><title>10-arithmetic B: 2284.9 ms</title></rect>
+<circle cx="233.35" cy="591" r="3.5" fill="#00745e" stroke="#00745e"><title>10-arithmetic A: 144.5 ms</title></circle>
+<text x="28.00" y="628.00" font-size="15" text-anchor="start" fill="#132f45">Shopping list</text>
+<text x="28.00" y="647.00" font-size="12" text-anchor="start" fill="#132f45">10 pairs</text>
+<text x="142.00" y="628.00" font-size="11" text-anchor="end" fill="#132f45">1</text>
+<path d="M714.80,624.00 L229.33,624.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="711.80" y="623" width="6" height="6" fill="#af4508" stroke="#af4508"><title>1-list B: 3012.4 ms</title></rect>
+<circle cx="229.33" cy="622" r="3.5" fill="#00745e" stroke="#00745e"><title>1-list A: 140.9 ms</title></circle>
+<text x="142.00" y="642.00" font-size="11" text-anchor="end" fill="#132f45">2</text>
+<path d="M224.07,638.00 L714.69,638.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="224.07" cy="636" r="3.5" fill="#00745e" stroke="#00745e"><title>2-list A: 136.3 ms</title></circle>
+<rect x="711.69" y="637" width="6" height="6" fill="#af4508" stroke="#af4508"><title>2-list B: 3010.3 ms</title></rect>
+<text x="142.00" y="656.00" font-size="11" text-anchor="end" fill="#132f45">3</text>
+<path d="M736.74,652.00 L228.62,652.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="733.74" y="651" width="6" height="6" fill="#af4508" stroke="#af4508"><title>3-list B: 3459.5 ms</title></rect>
+<circle cx="228.62" cy="650" r="3.5" fill="#00745e" stroke="#00745e"><title>3-list A: 140.2 ms</title></circle>
+<text x="142.00" y="670.00" font-size="11" text-anchor="end" fill="#132f45">4</text>
+<path d="M224.23,666.00 L700.97,666.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="224.23" cy="664" r="3.5" fill="#00745e" stroke="#00745e"><title>4-list A: 136.4 ms</title></circle>
+<rect x="697.97" y="665" width="6" height="6" fill="#af4508" stroke="#af4508"><title>4-list B: 2760.6 ms</title></rect>
+<text x="142.00" y="684.00" font-size="11" text-anchor="end" fill="#132f45">5</text>
+<path d="M716.04,680.00 L239.41,680.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="713.04" y="679" width="6" height="6" fill="#af4508" stroke="#af4508"><title>5-list B: 3036.0 ms</title></rect>
+<circle cx="239.41" cy="678" r="3.5" fill="#00745e" stroke="#00745e"><title>5-list A: 150.1 ms</title></circle>
+<text x="142.00" y="698.00" font-size="11" text-anchor="end" fill="#132f45">6</text>
+<path d="M222.96,694.00 L716.70,694.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="222.96" cy="692" r="3.5" fill="#00745e" stroke="#00745e"><title>6-list A: 135.3 ms</title></circle>
+<rect x="713.70" y="693" width="6" height="6" fill="#af4508" stroke="#af4508"><title>6-list B: 3048.6 ms</title></rect>
+<text x="142.00" y="712.00" font-size="11" text-anchor="end" fill="#132f45">7</text>
+<path d="M708.89,708.00 L220.84,708.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="705.89" y="707" width="6" height="6" fill="#af4508" stroke="#af4508"><title>7-list B: 2902.1 ms</title></rect>
+<circle cx="220.84" cy="706" r="3.5" fill="#00745e" stroke="#00745e"><title>7-list A: 133.5 ms</title></circle>
+<text x="142.00" y="726.00" font-size="11" text-anchor="end" fill="#132f45">8</text>
+<path d="M236.52,722.00 L740.24,722.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="236.52" cy="720" r="3.5" fill="#00745e" stroke="#00745e"><title>8-list A: 147.4 ms</title></circle>
+<rect x="737.24" y="721" width="6" height="6" fill="#af4508" stroke="#af4508"><title>8-list B: 3536.8 ms</title></rect>
+<text x="142.00" y="740.00" font-size="11" text-anchor="end" fill="#132f45">9</text>
+<path d="M719.13,736.00 L222.91,736.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="716.13" y="735" width="6" height="6" fill="#af4508" stroke="#af4508"><title>9-list B: 3095.7 ms</title></rect>
+<circle cx="222.91" cy="734" r="3.5" fill="#00745e" stroke="#00745e"><title>9-list A: 135.3 ms</title></circle>
+<text x="142.00" y="754.00" font-size="11" text-anchor="end" fill="#132f45">10</text>
+<path d="M225.56,750.00 L717.77,750.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="225.56" cy="748" r="3.5" fill="#00745e" stroke="#00745e"><title>10-list A: 137.6 ms</title></circle>
+<rect x="714.77" y="749" width="6" height="6" fill="#af4508" stroke="#af4508"><title>10-list B: 3069.4 ms</title></rect>
+<text x="28.00" y="785.00" font-size="15" text-anchor="start" fill="#132f45">Stock</text>
+<text x="28.00" y="804.00" font-size="12" text-anchor="start" fill="#132f45">10 pairs</text>
+<text x="142.00" y="785.00" font-size="11" text-anchor="end" fill="#132f45">1</text>
+<path d="M236.30,781.00 L756.76,781.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="236.30" cy="779" r="3.5" fill="#00745e" stroke="#00745e"><title>1-stock A: 147.2 ms</title></circle>
+<rect x="753.76" y="780" width="6" height="6" fill="#af4508" stroke="#af4508"><title>1-stock B: 3925.3 ms</title></rect>
+<text x="142.00" y="799.00" font-size="11" text-anchor="end" fill="#132f45">2</text>
+<path d="M719.15,795.00 L220.80,795.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="716.15" y="794" width="6" height="6" fill="#af4508" stroke="#af4508"><title>2-stock B: 3096.1 ms</title></rect>
+<circle cx="220.80" cy="793" r="3.5" fill="#00745e" stroke="#00745e"><title>2-stock A: 133.5 ms</title></circle>
+<text x="142.00" y="813.00" font-size="11" text-anchor="end" fill="#132f45">3</text>
+<path d="M222.47,809.00 L732.40,809.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="222.47" cy="807" r="3.5" fill="#00745e" stroke="#00745e"><title>3-stock A: 134.9 ms</title></circle>
+<rect x="729.40" y="808" width="6" height="6" fill="#af4508" stroke="#af4508"><title>3-stock B: 3366.1 ms</title></rect>
+<text x="142.00" y="827.00" font-size="11" text-anchor="end" fill="#132f45">4</text>
+<path d="M696.54,823.00 L223.63,823.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="693.54" y="822" width="6" height="6" fill="#af4508" stroke="#af4508"><title>4-stock B: 2684.5 ms</title></rect>
+<circle cx="223.63" cy="821" r="3.5" fill="#00745e" stroke="#00745e"><title>4-stock A: 135.9 ms</title></circle>
+<text x="142.00" y="841.00" font-size="11" text-anchor="end" fill="#132f45">5</text>
+<path d="M224.49,837.00 L720.34,837.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="224.49" cy="835" r="3.5" fill="#00745e" stroke="#00745e"><title>5-stock A: 136.6 ms</title></circle>
+<rect x="717.34" y="836" width="6" height="6" fill="#af4508" stroke="#af4508"><title>5-stock B: 3119.5 ms</title></rect>
+<text x="142.00" y="855.00" font-size="11" text-anchor="end" fill="#132f45">6</text>
+<path d="M715.00,851.00 L239.87,851.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="712.00" y="850" width="6" height="6" fill="#af4508" stroke="#af4508"><title>6-stock B: 3016.2 ms</title></rect>
+<circle cx="239.87" cy="849" r="3.5" fill="#00745e" stroke="#00745e"><title>6-stock A: 150.6 ms</title></circle>
+<text x="142.00" y="869.00" font-size="11" text-anchor="end" fill="#132f45">7</text>
+<path d="M222.11,865.00 L706.54,865.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="222.11" cy="863" r="3.5" fill="#00745e" stroke="#00745e"><title>7-stock A: 134.6 ms</title></circle>
+<rect x="703.54" y="864" width="6" height="6" fill="#af4508" stroke="#af4508"><title>7-stock B: 2859.3 ms</title></rect>
+<text x="142.00" y="883.00" font-size="11" text-anchor="end" fill="#132f45">8</text>
+<path d="M722.48,879.00 L222.89,879.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="719.48" y="878" width="6" height="6" fill="#af4508" stroke="#af4508"><title>8-stock B: 3161.9 ms</title></rect>
+<circle cx="222.89" cy="877" r="3.5" fill="#00745e" stroke="#00745e"><title>8-stock A: 135.3 ms</title></circle>
+<text x="142.00" y="897.00" font-size="11" text-anchor="end" fill="#132f45">9</text>
+<path d="M220.05,893.00 L750.49,893.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="220.05" cy="891" r="3.5" fill="#00745e" stroke="#00745e"><title>9-stock A: 132.9 ms</title></circle>
+<rect x="747.49" y="892" width="6" height="6" fill="#af4508" stroke="#af4508"><title>9-stock B: 3773.0 ms</title></rect>
+<text x="142.00" y="911.00" font-size="11" text-anchor="end" fill="#132f45">10</text>
+<path d="M708.01,907.00 L243.49,907.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="705.01" y="906" width="6" height="6" fill="#af4508" stroke="#af4508"><title>10-stock B: 2886.0 ms</title></rect>
+<circle cx="243.49" cy="905" r="3.5" fill="#00745e" stroke="#00745e"><title>10-stock A: 154.0 ms</title></circle>
+<text x="28.00" y="942.00" font-size="15" text-anchor="start" fill="#132f45">Control</text>
+<text x="28.00" y="961.00" font-size="12" text-anchor="start" fill="#132f45">4 pairs</text>
+<text x="142.00" y="942.00" font-size="11" text-anchor="end" fill="#132f45">1</text>
+<path d="M636.66,938.00 L609.33,938.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="633.66" y="937" width="6" height="6" fill="#af4508" stroke="#af4508"><title>1-control B: 1840.0 ms</title></rect>
+<circle cx="609.33" cy="936" r="3.5" fill="#00745e" stroke="#00745e"><title>1-control A: 1548.6 ms</title></circle>
+<text x="142.00" y="956.00" font-size="11" text-anchor="end" fill="#132f45">2</text>
+<path d="M601.89,952.00 L590.76,952.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="601.89" cy="950" r="3.5" fill="#00745e" stroke="#00745e"><title>4-control A: 1477.6 ms</title></circle>
+<rect x="587.76" y="951" width="6" height="6" fill="#af4508" stroke="#af4508"><title>4-control B: 1377.5 ms</title></rect>
+<text x="142.00" y="970.00" font-size="11" text-anchor="end" fill="#132f45">3</text>
+<path d="M590.82,966.00 L617.29,966.00" stroke="#829bad" stroke-width="1.4"/>
+<rect x="587.82" y="965" width="6" height="6" fill="#af4508" stroke="#af4508"><title>7-control B: 1377.9 ms</title></rect>
+<circle cx="617.29" cy="964" r="3.5" fill="#00745e" stroke="#00745e"><title>7-control A: 1628.3 ms</title></circle>
+<text x="142.00" y="984.00" font-size="11" text-anchor="end" fill="#132f45">4</text>
+<path d="M634.40,980.00 L598.90,980.00" stroke="#829bad" stroke-width="1.4"/>
+<circle cx="634.40" cy="978" r="3.5" fill="#00745e" stroke="#00745e"><title>10-control A: 1813.9 ms</title></circle>
+<rect x="595.90" y="979" width="6" height="6" fill="#af4508" stroke="#af4508"><title>10-control B: 1450.0 ms</title></rect>
+<text x="28.00" y="1032.00" font-size="13" text-anchor="start" fill="#132f45">D05 main 01  /  Hermes v1.1.1  /  GPT-5 Mini via OpenRouter · Azure  /  no voice or playback</text>
+</g></svg>

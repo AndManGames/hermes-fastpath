@@ -61,6 +61,21 @@ fp test --active "Kitchen clock check"
 
 3. Drain and reload Hermes. Try the new phrase. To undo the selection, use `fp rollback` and reload again. For sensitive phrases use interactive `fp teach` and `fp test --stdin` instead of shell history. See [Command Packs and recovery](GUIDE.md#personal-command-packs).
 
+## Controlled gateway text benchmark
+
+**21.6× median paired speedup — zero main-model inference on 50 supported requests.** FastPath answered sooner in all 50 pairs. The test repeated five fixed English inputs ten times each on Windows with Hermes v1.1.1, comparing FastPath against Standard Hermes using GPT-5 Mini via OpenRouter (Azure).
+
+| Supported text requests | FastPath | Standard Hermes |
+| --- | ---: | ---: |
+| Median response-ready latency | 136 ms | 3,026 ms |
+| p95 response-ready latency | 151 ms | 3,925 ms |
+| Correct requested facts | 50/50 | 50/50 |
+| Main model calls | 0 | 90 |
+
+Median paired time saved: **2.873 seconds**. The speedup is the median of the 50 individual latency ratios, not the ratio of the two medians. On **four unmatched control pairs**, both modes used the model. FastPath was slower in three (median 175 ms slower). This small control group cannot separate routing overhead from provider variability.
+
+These are text results for this configuration, not voice timings, household coverage or a guarantee on other systems. [Report and charts](benchmarks/d05/main-01/README.md) · [Protocol](benchmarks/d05/main-01/protocol.md) · [Trials](benchmarks/d05/main-01/trials.jsonl) · [Usage](benchmarks/d05/main-01/usage.jsonl) · [Analysis](benchmarks/d05/analyze.py) · [Reproduce offline](benchmarks/d05/main-01/README.md#reproduce-the-analysis-without-credentials)
+
 ## Known limitations
 
 Recognition is deliberately bounded. Ask for one thing. “What time was it?”, “How much milk and tea do we have?” and “Why is the sky blue?” are not supported. No context inference, fuzzy names, automatic learning, user code, write actions or generic tool dispatch. No speed or zero-error guarantee.
