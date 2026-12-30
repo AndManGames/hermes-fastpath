@@ -11,6 +11,18 @@
 
 [**Try the demo**](#try-the-demo) · [**Install**](#quick-start) · [Commands](#supported-commands) · [Personal commands](#teach-your-own-phrases) · [Architecture](#how-it-works) · [Benchmarks](#benchmarks) · [Contribute](#contribute)
 
+## 21.6× median paired speedup — zero main-model inference
+
+**On 50 supported text pairs**, FastPath returned the answer sooner every time. We sent five fixed English requests ten times each to the same Hermes gateway setup, with and without FastPath. Standard Hermes used GPT-5 Mini via OpenRouter (Azure).
+
+<p align="center"><a href="../benchmarks/d05/main-01/README.md"><img src="assets/benchmark.svg" width="880" alt="Response-ready latency, FastPath vs Standard Hermes: median 136 vs 3,026 ms; p95 151 vs 3,925 ms. 50 supported text pairs."></a></p>
+
+Both modes answered **50/50** correctly. FastPath made **0 main-model calls**, Standard Hermes **90**. Median time saved within a pair: **2.873 seconds**. The speedup is the median of the individual pair ratios.
+
+**On four unmatched pairs**, both modes called the model. FastPath was slower in three (median paired difference: 175 ms slower). That's too few to isolate routing overhead. This test doesn't measure voice or everyday coverage, and Hermes still needs a working provider.
+
+[**Results and limitations**](../benchmarks/d05/main-01/README.md) · [Protocol](../benchmarks/d05/main-01/protocol.md) · [Trial data](../benchmarks/d05/main-01/trials.jsonl) · [Reproduce offline](../benchmarks/d05/main-01/README.md#reproduce-the-analysis-without-credentials)
+
 ## Key features
 
 - ⚡ Skip main LLM inference for supported commands.
@@ -18,8 +30,6 @@
 - 🛠️ Add personal phrases without training a model.
 - 🪶 Run on a Raspberry Pi 3 with no extra routing service.
 - 🔀 Keep Standard Hermes for everything FastPath doesn't handle.
-
-**On a Raspberry Pi 3**, warm recognition took less than 1 ms at the 95th percentile. In a separate voice trial, eight FastPath replies were ready in a median of **1.67 s**. [What we measured](#benchmarks)
 
 ## Try the demo
 
@@ -93,13 +103,15 @@ A successful read or an explicit local refusal ends the turn with `BlockTurn`. A
 
 ## Benchmarks
 
+The [paired gateway text study](../benchmarks/d05/main-01/README.md) measures complete text responses. The voice and recognition measurements below answer different questions.
+
 ### Real-world voice latency
 
 One StickS3 session on a Raspberry Pi 3 Model B (Alpha.4 RC2). Eight FastPath executions used **no main LLM inference**. Three different requests went through Standard Hermes. **Not a controlled speedup comparison.**
 
 <p align="center"><img src="assets/voice.svg" width="720" alt="Median response ready: FastPath (n=8) 1.67 s, Standard Hermes (n=3) 8.85 s. First audio file ready: 3.66 s and 11.74 s, respectively. Different requests."></p>
 
-Timing starts at gateway receipt. The first audio file being ready measures neither audible playback nor speech completion. [Proposed controlled comparison](https://github.com/AndManGames/hermes-fastpath/issues/2)
+Timing starts at gateway receipt. The first audio file being ready measures neither audible playback nor speech completion.
 
 ### Recognition microbenchmark
 
@@ -136,7 +148,7 @@ Ask for one thing at a time. Unfamiliar wording, combined questions and ambiguou
 
 ## Roadmap
 
-Possible directions, not commitments: broader phrase coverage, easier teaching with more Command Pack examples, clearer diagnostics, investigation of earlier interception in Hermes and [controlled performance testing](https://github.com/AndManGames/hermes-fastpath/issues/2).
+Possible directions, not commitments: broader phrase coverage, easier teaching with more Command Pack examples, clearer diagnostics, and investigation of earlier interception in Hermes.
 
 ## Contribute
 
