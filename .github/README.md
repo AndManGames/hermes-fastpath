@@ -68,9 +68,12 @@ Tested with Hermes Agent v1.1.1, SDK 0.1.0-beta and Gadget. Standalone: CPython 
 The examples above use built-in rules. A personal **Command Pack** groups your own alternatives for existing commands. If speech recognition joins two words, teach both forms explicitly. In Bash, use the guide's `fp` shortcut with a private test profile and no pending edits:
 
 ```bash
-fp teach --language de --pack clockdemo \
-  --id clockdemo.announce --intent clock.time \
-  --sentence "(Wanduhr ansagen|Wanduhransagen)" --save
+fp teach --language de \
+  --pack clockdemo \
+  --id clockdemo.announce \
+  --intent clock.time \
+  --save --sentence \
+  "(Wanduhr ansagen|Wanduhransagen)"
 fp explain --voice "Wanduhransagen"
 fp validate
 fp diff
