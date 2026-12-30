@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="590" viewBox="0 0 720 590" role="img" aria-labelledby="title desc">
+  <title id="title">How a request reaches FastPath</title>
+  <desc id="desc">Hermes admits and processes the input and resolves the provider before FastPath. A successful read or local refusal skips main inference. Misses and failed reads go to ordinary Hermes. Hermes delivers the reply.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".5"><stop stop-color="#0c1428"/><stop offset="1" stop-color="#10253c"/></linearGradient>
+    <linearGradient id="signal"><stop stop-color="#58e7c2"/><stop offset="1" stop-color="#61ceff"/></linearGradient>
+    <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.3" fill="#7395b9" opacity=".28"/></pattern>
+  </defs>
+  <rect width="720" height="590" rx="20" fill="url(#sky)"/>
+  <rect x="10" y="10" width="700" height="570" rx="14" fill="url(#dots)"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <rect x="75" y="24" width="570" height="103" rx="17" fill="#172d46" stroke="#496783" stroke-width="2"/>
+    <path d="M360 128v28m-7-7 7 7 7-7" stroke="#94b8dc" stroke-width="3"/>
+    <rect x="110" y="164" width="500" height="67" rx="33.5" fill="#102338" stroke="url(#signal)" stroke-width="2.5"/>
+    <path d="M360 232v7Q360 253 346 253H200Q190 253 190 265v8m-7-7 7 7 7-7M190 443v11Q190 466 202 466H350Q360 466 360 477v10" stroke="#63e6d3" stroke-width="4"/>
+    <path d="M360 239Q360 253 374 253H520Q530 253 530 265v8M530 443v11Q530 466 518 466H370Q360 466 360 477" stroke="#9bb5d8" stroke-width="3.5" stroke-dasharray="4 9"/>
+    <path d="M523 266l7 7 7-7M353 480l7 7 7-7" stroke="#a8c6e4" stroke-width="3"/>
+    <rect x="28" y="280" width="324" height="162" rx="17" fill="#0e333f" stroke="#52d7c8" stroke-width="2"/>
+    <rect x="368" y="280" width="324" height="162" rx="17" fill="#192e49" stroke="#7498c1" stroke-width="2"/>
+    <rect x="97" y="495" width="526" height="70" rx="16" fill="#172d46" stroke="#496783" stroke-width="2"/>
+    <path d="M151 524h7l9-8v27l-9-8h-7zM174 522q7 8 0 16m6-22q12 14 0 28" stroke="#6adfee" stroke-width="3"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" font-size="22" fill="#d6e5f7">
+    <text x="360" y="57" font-size="26" font-weight="700" fill="#f4f8ff">Hermes receives a request</text>
+    <text x="360" y="87">Check access · transcribe voice if needed</text>
+    <text x="360" y="114">Prepare the model provider</text>
+    <text x="360" y="206" font-size="25" font-weight="600" fill="#f4f8ff">FastPath checks the full request</text>
+    <text x="190" y="320" font-weight="700" font-size="26" fill="#71efd8">Handled locally</text>
+    <text x="190" y="356">Clock, math, Grocy read</text>
+    <text x="190" y="384">or an explicit refusal</text>
+    <text x="190" y="421" font-weight="600" fill="#71efd8">No main model call</text>
+    <text x="530" y="320" font-weight="700" font-size="26" fill="#bedaff">Fallback</text>
+    <text x="530" y="356">No match or a failed</text>
+    <text x="530" y="384">read returns to Hermes</text>
+    <text x="530" y="421" font-weight="600" fill="#bedaff">Model and tools</text>
+    <text x="389" y="538" font-size="24" font-weight="600" fill="#f4f8ff">Hermes delivers text or speech</text>
+  </g>
+</svg>

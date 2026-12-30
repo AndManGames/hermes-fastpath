@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="266" viewBox="0 0 1120 266" role="img" aria-labelledby="title desc">
+  <title id="title">Hermes FastPath</title>
+  <desc id="desc">Skip the LLM. Not the intelligence. A bright shortcut passes above a longer dotted route.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".5">
+      <stop stop-color="#0c1428"/><stop offset="1" stop-color="#10253c"/>
+    </linearGradient>
+    <linearGradient id="signal">
+      <stop stop-color="#58e7c2"/><stop offset="1" stop-color="#61ceff"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#1bc7ba" stop-opacity=".19"/><stop offset="1" stop-color="#1bc7ba" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.35" fill="#8acbee" opacity=".23"/></pattern>
+    <clipPath id="card"><rect width="1120" height="266" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1120" height="266" fill="url(#sky)"/>
+    <ellipse cx="885" cy="78" rx="350" ry="231" fill="url(#halo)"/>
+    <rect x="635" width="485" height="266" fill="url(#dots)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M684 135H740C797 135 777 206 839 206H915C976 206 955 135 1015 135H1068" stroke="#7392b2" stroke-width="4" stroke-dasharray="3 12"/>
+      <rect x="855" y="184" width="44" height="44" rx="13" fill="#13283f" stroke="#688aac" stroke-width="3"/>
+      <path d="M867 206h.1m9.9 0h.1m9.9 0h.1" stroke="#a1b9d1" stroke-width="5"/>
+      <path id="short" d="M655 135H740C797 135 777 64 839 64H915C976 64 955 135 1015 135H1063M1047 119l16 16-16 16" stroke="url(#signal)" stroke-width="7"/>
+      <circle cx="707" cy="135" r="12" stroke="#59e5ca" stroke-width="5" fill="#0e2338"/>
+      <circle cx="877" cy="64" r="35" fill="#11293c" stroke="#61dedc" stroke-width="3"/>
+      <path d="M861 64l11 11 21-23" stroke="#6cf5d2" stroke-width="7"/>
+    </g>
+    <g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+      <text x="51" y="122" font-size="71" font-weight="750" letter-spacing="-3" fill="#f4f8ff">Hermes <tspan fill="url(#signal)">FastPath</tspan></text>
+      <text x="55" y="184" font-size="34" font-weight="500" letter-spacing="-.7" fill="#c7d9ec">Skip the LLM. Not the intelligence.</text>
+    </g>
+  </g>
+</svg>

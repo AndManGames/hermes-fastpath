@@ -1,0 +1,56 @@
+name: Suggest a phrase
+description: Pair a useful command with a close example that must not trigger it.
+title: '[Phrase] '
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use original, invented examples only. No real transcripts, recordings, device IDs, logs or catalog names. For a privacy incident, [report privately](https://github.com/AndManGames/hermes-fastpath/security/advisories/new).
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [German, English]
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: Input
+      options: [Text, Synthetic voice envelope, Both]
+    validations:
+      required: true
+  - type: dropdown
+    id: intent
+    attributes:
+      label: Expected intent
+      options: [clock.time, clock.date, clock.weekday, calculator.calculate, grocy.list, grocy.stock]
+    validations:
+      required: true
+  - type: input
+    id: positive
+    attributes:
+      label: What should match?
+      placeholder: What time is it?
+    validations:
+      required: true
+  - type: input
+    id: negative
+    attributes:
+      label: Which similar sentence must not trigger this answer?
+      placeholder: What time was it?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Meaning and ambiguity
+      description: Explain the difference, expected operands or an invented product name, if relevant.
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Example source
+      options:
+        - label: I invented these examples and can contribute them under MIT.
+          required: true

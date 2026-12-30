@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fastpath-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install test dependencies
+        run: 'python -m pip install --only-binary=:all: -r requirements-dev.txt'
+      - run: python -m pip check
+      - name: Lint
+        if: matrix.python == '3.14'
+        run: ruff check plugin tests tools benchmarks install.py .github
+      - name: Formatting
+        if: matrix.python == '3.14'
+        run: ruff format --check plugin tests tools benchmarks install.py .github
+      - name: Strict runtime types
+        if: matrix.python == '3.14'
+        run: mypy
+      - name: Run the documented demo
+        run: python -IB .github/demo.py
+      - name: Fetch only the SDK from the tested Hermes Agent v1.1.1 revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: NousResearch/hermes-agent
+          ref: 4f19896848cf7d09d934ec99c12f1c2e6c7de6ec
+          path: .scratch/hermes
+          sparse-checkout: /hermes_sdk/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Require SDK contract tests (never silently skip the SDK)
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.scratch/hermes
+        run: python -B -c "from hermes_sdk import API_VERSION, gateway, turn; from hermes_sdk.testing import TestHost; assert str(API_VERSION) == '0.1.0-beta'"
+      - name: Offline tests, repository checks and statement coverage
+        if: runner.os != 'Windows'
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.scratch/hermes
+        run: python -B -m pytest -q tests .github/test_repository.py --cov=fastpath --cov-report=term-missing --cov-fail-under=90
+      - name: Run the same suite as a standard Windows user
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          HOST_KIND: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:HOST_KIND -ne 'github-hosted') { throw 'Disposable hosted VM required' }
+          # Windows can render the built-in administrator SID as LA. Exercise the
+          # real storage checks, including ACL tampering, under a normal user SID.
+          $runner = [Security.Principal.WindowsIdentity]::GetCurrent().User
+          Write-Host "Built-in administrator: $($runner.Value.EndsWith('-500'))"
+          $name = 'fp' + [guid]::NewGuid().ToString('N').Substring(0, 12)
+          $secret = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+          $password = ConvertTo-SecureString ("Aa1!" + $secret) -AsPlainText -Force
+          $account = New-LocalUser -Name $name -Password $password
+          try {
+            $users = Get-LocalGroup -SID 'S-1-5-32-545'
+            if ($account.SID -notin (Get-LocalGroupMember -Group $users).SID) {
+              Add-LocalGroupMember -Group $users -Member $account
+            }
+            $work = Join-Path $env:SystemDrive $name
+            New-Item -ItemType Directory -Path $work | Out-Null
+            icacls.exe $work /inheritance:r /grant:r "*$($account.SID.Value):(OI)(CI)F" '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null
+            if ($LASTEXITCODE) { throw 'Could not isolate the test directory' }
+            # Export tracked files only. Do not grant access to the runner profile or .git.
+            git checkout-index --all --prefix="$work/"
+            if ($LASTEXITCODE) { throw 'Could not export the checkout' }
+            git -C .scratch/hermes checkout-index --all --prefix="$work/sdk/"
+            if ($LASTEXITCODE) { throw 'Could not export the SDK' }
+            $options = @{
+              FilePath = (Get-Command python.exe).Source
+              Credential = [pscredential]::new(".\$name", $password)
+              WorkingDirectory = $work
+              Environment = @{ TEMP = $work; TMP = $work; PYTHONPATH = "$work\sdk" }
+              LoadUserProfile = $true
+              Wait = $true
+              PassThru = $true
+            }
+            $stdout = Join-Path $env:RUNNER_TEMP "$name.out"
+            $stderr = Join-Path $env:RUNNER_TEMP "$name.err"
+            foreach ($argsLine in @(
+              '-B -c "import os, ctypes; from hermes_sdk.testing import TestHost; assert not ctypes.windll.shell32.IsUserAnAdmin(); assert os.environ.get(''PYTHONPATH'')"',
+              '-B -m pytest -q tests .github/test_repository.py --cov=fastpath --cov-report=term-missing --cov-fail-under=90'
+            )) {
+              $child = Start-Process @options -ArgumentList $argsLine -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+              Get-Content $stdout, $stderr
+              if ($child.ExitCode -ne 0) { throw "Windows test process failed: $($child.ExitCode)" }
+            }
+          } finally {
+            Remove-LocalUser -SID $account.SID
+          }
+
+  verify:
+    name: Verify FastPath
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Require a successful matrix
+        env:
+          RESULT: ${{ needs.test.result }}
+        run: test "$RESULT" = success
