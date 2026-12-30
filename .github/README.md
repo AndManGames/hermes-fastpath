@@ -41,7 +41,7 @@ The calculator **executes** the first request. The second **matches** the clock 
 
 **[Download v0.1.0-alpha.4](https://github.com/AndManGames/hermes-fastpath/releases/tag/v0.1.0-alpha.4) · [Installation guide](../GUIDE.md#verify-first)**
 
-Tested with Hermes Agent v1.1.1, SDK 0.1.0-beta and Gadget. Standalone: CPython 3.11–3.14. Full Windows host checks: 3.14.
+Tested with Hermes Agent v1.1.1, SDK 0.1.0-beta and Gadget. Standalone: CPython 3.11–3.14. Full Windows host checks: 3.14. Use the verified ZIP below. Native Git installation from `plugin/hermes-fastpath` has been tested separately; this does not mean FastPath is listed in the Marketplace.
 
 1. Download `hermes-fastpath-0.1.0-alpha.4.zip` and `SHA256SUMS`, not GitHub's generated source archives. Verify the checksum **before extracting**.
 2. Follow the guide to select a private profile, stop Hermes, verify backups, install, enable and restart. It also defines the `fp` shell shortcut.
@@ -61,7 +61,9 @@ Tested with Hermes Agent v1.1.1, SDK 0.1.0-beta and Gadget. Standalone: CPython 
 | Shopping list | Read my shopping list. | Was steht auf meiner Einkaufsliste? |
 | Stock | How much milk do we have in stock? | Wie viel Milch haben wir auf Lager? |
 
-**Optional Grocy reads** may use the network. A list read speaks **all open items** on one configured list. Stock needs one current, unambiguous product. Keep the catalog name when switching languages, or [review an alias](../GUIDE.md#configuration). A paired device doesn't identify the speaker. Others may hear the reply.
+**Optional Grocy reads** send direct network GET requests outside Hermes tool approval. Hermes supplies the active profile's `GROCY_URL` and `GROCY_API_KEY`. Use a trusted HTTPS endpoint: HTTP exposes the key and data.
+
+A list read speaks **all open items** on one configured list. Stock needs one current, unambiguous product. Keep the catalog name when switching languages, or [review an alias](../GUIDE.md#configuration). A paired device doesn't identify the speaker. Others may hear the reply.
 
 ## Teach your own phrases
 
@@ -87,7 +89,7 @@ Keep sensitive phrases out of shell history with interactive `fp teach` and `fp 
 
 <p align="center"><img src="assets/route.svg" width="720" alt="Hermes checks access and processes input. Provider preparation can stop the request before FastPath. FastPath checks rules and policy. A read or explicit refusal skips main LLM inference. Misses and failed reads continue unchanged through Standard Hermes. Hermes delivers both paths' replies."></p>
 
-A successful read or an explicit local refusal ends the turn with `BlockTurn`. A refusal is **not** a successful read. Otherwise Standard Hermes receives the original input. Matched wording can be withheld from history while the assistant's reply, including a private list, remains visible.
+A successful read or an explicit local refusal ends the turn with `BlockTurn`. A refusal is **not** a successful read. Otherwise Standard Hermes receives the original input. Matched wording can be withheld from history while the assistant's reply, including a private list, can reach a model in later turns.
 
 ## Benchmarks
 

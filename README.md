@@ -17,6 +17,8 @@ Ask for the time, calculate a percentage or read a shopping list without waiting
 | `grocy.list` | Was steht auf meiner Einkaufsliste? | Read my shopping list. |
 | `grocy.stock` | Wie viel Milch haben wir auf Lager? | How much milk do we have in stock? |
 
+**Optional Grocy access:** FastPath gets `GROCY_URL` and `GROCY_API_KEY` from Hermes for the active profile. It sends the key directly to that endpoint in network GET requests, outside Hermes tool approval. Use trusted HTTPS: HTTP exposes the key and data. Grocy may return other lists before FastPath filters the response.
+
 Stock requires one uniquely resolved current product or a reviewed alias. Keep the **catalog name** even when changing command language. List reads require a verified list ID and return all its open items, without date or store filters. Try the clock first: it needs no Grocy account.
 
 ## How a request reaches FastPath
@@ -41,7 +43,7 @@ A successful read or an explicit local refusal returns an SDK `BlockTurn` with n
 
 ## Quick start
 
-Target: Hermes Agent v1.1.1, SDK 0.1.0-beta, Gadget. Tested offline on Windows x64 (both isolation modes, CPython 3.14); standalone runtime and CLI target CPython 3.11–3.14. Alpha.4 candidates ran on Linux ARM64; see the scope of the field observations below. No new runtime service. The package is a source ZIP, not a pip distribution.
+Target: Hermes Agent v1.1.1, SDK 0.1.0-beta, Gadget. Tested offline on Windows x64 (both isolation modes, CPython 3.14); standalone runtime and CLI target CPython 3.11–3.14. Alpha.4 candidates ran on Linux ARM64; see the scope of the field observations below. No new runtime service. Use the verified source ZIP below. The tested native Git install uses `plugin/hermes-fastpath`; the repository root is not the plugin directory. This is not a Marketplace listing. Don't mix installation methods in one profile.
 
 1. Follow [Install and operate](GUIDE.md#verify-first) to verify the [release ZIP and checksum](https://github.com/AndManGames/hermes-fastpath/releases/tag/v0.1.0-alpha.4), bind `fp` to one profile, stop Hermes, verify backups and install. Enable `hermes-fastpath`, restart deliberately and ask **Wie spät ist es?** on an admitted device.
 2. In your private shell, preview and teach another way to ask. These commands do not call Hermes, a model or Grocy:
