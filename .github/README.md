@@ -7,9 +7,30 @@
   <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-087965"></a>
 </p>
 
-**A shortcut for everyday questions in [Hermes Agent](https://github.com/NousResearch/hermes-agent).** FastPath recognizes complete German and English commands locally. A match can tell the time, do the math or read from Grocy without a main model call. Ask something else and Hermes takes over.
+**Ask [Hermes Agent](https://github.com/NousResearch/hermes-agent) for the time, a calculation or your shopping list.** FastPath handles supported German and English requests without calling the main model. Other questions go to Hermes as usual.
 
-[**Try the demo**](#try-the-demo) · [Install](../GUIDE.md) · [Teach a phrase](#teach-a-phrase) · [Field results](#field-results) · [Contribute](CONTRIBUTING.md)
+[**Try the demo**](#try-the-demo) · [Install](../GUIDE.md) · [How it works](#how-a-request-reaches-fastpath) · [Teach a phrase](#teach-a-phrase) · [Contribute](CONTRIBUTING.md)
+
+## Benchmarks
+
+**Voice on a Raspberry Pi 3 Model B.** In one StickS3 session, FastPath handled eight requests with **zero main model calls**. Three other requests went to ordinary Hermes.
+
+<p align="center"><img src="assets/voice.svg" width="720" alt="Median response ready: FastPath 1.67 s, fallback 8.85 s. First audio file ready: FastPath 3.66 s, fallback 11.74 s."></p>
+
+Timing starts when the gateway receives the request. An audio file is not audible playback. The two groups asked different questions, so these medians **do not measure a speedup**. [What matched and what didn't](#field-results)
+
+**How long does recognition take?** With the rules already loaded, 95% of the measured lookups took less than one millisecond on both machines. This is just the decision step, not the time to answer.
+
+<p align="center"><img src="assets/recognition.svg" width="720" alt="Warm recognition p95: 43.8 microseconds on Windows x64 and 603.5 microseconds on a Raspberry Pi 3 Model B."></p>
+
+<details>
+<summary>Reproduce the recognition benchmark</summary>
+
+From a repository checkout, run `python -IB benchmarks/d03/perf.py`. The default workload repeats 14 synthetic inputs 500 times with 3,033 compiled entries. No gateway, network, Grocy, speech processing or action execution is timed.
+
+Windows x64, CPython 3.14.10: median of three runs' 95th percentiles. Raspberry Pi 3 Model B, ARM64, CPython 3.14.9: one run. These figures describe the tested machines, not a desktop voice trial or a latency guarantee.
+
+</details>
 
 ## Try the demo
 
@@ -29,6 +50,12 @@ The demo checks three fixed examples in memory. Only the arithmetic runs. It doe
 
 > [!IMPORTANT]
 > **Read-only applies to FastPath, not to Hermes.** A miss or failed read can reach the model and its tools with their own permissions. Hermes can also check provider availability *before* FastPath runs. A hit skips main inference; it doesn't make the gateway offline. [Security and privacy](../SECURITY.md)
+
+## How a request reaches FastPath
+
+<p align="center"><img src="assets/route.svg" width="720" alt="Hermes admits the request and prepares the provider before FastPath. A successful read or local refusal skips main inference. Misses and failed reads return to ordinary Hermes. Hermes delivers the reply."></p>
+
+FastPath checks **one complete request** before inference. A supported read or an explicit refusal can end the turn with `BlockTurn`. On a miss, Hermes receives the original input. Matched wording can be withheld from history while the assistant's reply, including a private list, remains visible.
 
 ## Six things you can ask
 
@@ -69,14 +96,14 @@ One operator tested the alpha on a Raspberry Pi 3 Model B with a StickS3. **All 
 | Documented controls | 2 of 2 |
 | Taught phrase, joined by speech recognition | 1 of 1 |
 
-An extra German calculation also worked. Across the eight hits, median time from gateway receipt was **1.67 s to response ready** and **3.66 s to the first audio file**, with zero main model calls. Neither time measures playback.
+An extra German calculation also worked. That brings the total to the eight hits shown in the [timing charts](#benchmarks).
 
 <details>
 <summary>What the numbers do and don't show</summary>
 
 The two default language revisions made the same decisions in replay. The explicitly taught phrase made the difference for the joined form. These small, different sets of questions don't establish a speedup or a general recognition rate. The historical 85% language goal was missed. Unfamiliar wording, combined questions and ambiguous products can still fall through.
 
-For the earlier trial, architecture diagram and synthetic results, see the [archive README](../README.md#known-limitations). For speech, provider or installation problems, see [troubleshooting](../GUIDE.md#troubleshooting).
+For the earlier trial and synthetic results, see the [archive README](../README.md#known-limitations). For speech, provider or installation problems, see [troubleshooting](../GUIDE.md#troubleshooting).
 
 </details>
 
