@@ -71,6 +71,12 @@ For Grocy, review [security](SECURITY.md), restrict sources, add `grocy` to inte
 
 **Multilingual example (synthetic):** an English stock question can use a German product name. If the stored name is `Hafermilch`, try “How much Hafermilch do we have in stock?” If the recognizer instead delivers `oat milk`, first verify that the intended active product really has ID `42` in this example and that no different product has that English name. An operator could then set `aliases: {"oat milk": 42}` under `options` and reload. Substitute your own checked ID; do not copy this number. Alias and exact matches must agree on one product. No automatic translation, guessing, product creation or alias learning.
 
+### Shopping-list membership in development source only
+
+The published Alpha.4 ZIP does not include `grocy.contains`. In the development source, enabling Grocy without an intent allowlist includes this additional read. If you restrict `intents`, add `grocy.contains` explicitly to allow it. It requires a verified `list_id`. The same `{product}` slot works in personal rules.
+
+Try “Is tea on my shopping list?”, “Are peas on our shopping list?” or “Sind Nudeln auf der Einkaufsliste?” using a catalog name or a verified alias. FastPath checks fresh lists, rows and products. Only an open row linked to that product on the selected list counts. A known, active product with no matching open row gets a negative answer only if all open rows can be accounted for. Free text and missing links cannot prove absence. Unknown or ambiguous names get an uncertain answer, not a guess. No unrelated notes are spoken. Unsupported phrasing and disabled intents still fall through to Hermes.
+
 ## Personal Command Packs
 
 Try the [quick start](README.md) or inspect `fp --help`, `fp intent list`, `fp pack list`, `fp rule list`. Use `fp teach` interactively; choose language, phrase and existing intent. Private reads require acknowledgement. Teaching saves a **draft**. Typed sentences need a framed `{product}` or a final `{expression}` after a fixed prefix. Simple `[optional words]` and `(one|another)` are supported, not regexes or code.

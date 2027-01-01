@@ -118,6 +118,38 @@ def quantity(value: Decimal, unit: Row | None, de: bool) -> str:
     return number + " " + label(name or unit["name"])
 
 
+def contains_reply(
+    open_entries: list[Item],
+    products: dict[int, Row],
+    name: str,
+    aliases: dict[str, int],
+    de: bool,
+    *,
+    plural: bool = False,
+) -> str | None:
+    """Only a product link proves membership. Never match or speak free-text notes."""
+    key = resolve(products, name, aliases)
+    if key is None or "active" not in products[key]:
+        return None
+    present = any(entry.product == key for entry in open_entries)
+    if not present and any(entry.product not in products for entry in open_entries):
+        return None
+    product = label(products[key]["name"])
+    if de:
+        verb = "stehen" if plural else "steht"
+        return (
+            f"Ja, {product} {verb} auf deiner Einkaufsliste."
+            if present
+            else f"Nein, {product} {verb} nicht auf deiner Einkaufsliste."
+        )
+    verb = "are" if plural else "is"
+    return (
+        f"Yes, {product} {verb} on your shopping list."
+        if present
+        else f"No, {product} {verb} not on your shopping list."
+    )
+
+
 def shopping_reply(
     entries: list[Item], products: dict[int, Row], units: dict[int, Row], de: bool
 ) -> str:

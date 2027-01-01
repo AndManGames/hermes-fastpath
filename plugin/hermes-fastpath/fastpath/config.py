@@ -11,6 +11,7 @@ NAMES = (
     "clock.weekday",
     "grocy.list",
     "grocy.stock",
+    "grocy.contains",
     "grocy.add",
     "grocy.remove",
 )

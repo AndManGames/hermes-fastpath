@@ -11,7 +11,15 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .grammar import MAX_BYTES, MAX_FRAMES, READS, Snapshot, builtin_bytes, parse_pack
+from .grammar import (
+    MAX_BYTES,
+    MAX_FRAMES,
+    PRODUCT_READS,
+    READS,
+    Snapshot,
+    builtin_bytes,
+    parse_pack,
+)
 from .privacy import private
 from .recognition import Arithmetic, Product, recognize
 from .storage import State, Store, check_path, encode, read_local
@@ -23,6 +31,7 @@ DESCRIPTIONS = {
     "calculator.calculate": "Two operands, one operation: quick maths {expression}",
     "grocy.list": "Shopping list (private)",
     "grocy.stock": "One current quantity (private): pantry count for {product}",
+    "grocy.contains": "Open shopping item (private): is {product} on the shopping list?",
 }
 
 
@@ -199,7 +208,9 @@ def _teach(args: argparse.Namespace, store: Store, state: State) -> int:
         intent = dict(enumerate(DESCRIPTIONS, 1)).get(int(choice)) if choice.isdecimal() else choice
     if intent not in READS:
         raise ValueError("select one existing read intent")
-    slot = {"grocy.stock": "{product}", "calculator.calculate": "{expression}"}.get(intent)
+    slot = "{product}" if intent in PRODUCT_READS else None
+    if intent == "calculator.calculate":
+        slot = "{expression}"
     if slot and slot not in sentence:
         if args.sentence:
             raise ValueError(f"provide a template with {slot}")

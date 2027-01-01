@@ -15,7 +15,8 @@ from typing import Never
 MAX_BYTES = 128 * 1024
 MAX_FRAMES = 4096
 CLOCK = frozenset({"clock.time", "clock.date", "clock.weekday"})
-READS = CLOCK | {"grocy.list", "grocy.stock", "calculator.calculate"}
+PRODUCT_READS = frozenset({"grocy.stock", "grocy.contains"})
+READS = CLOCK | PRODUCT_READS | {"grocy.list", "calculator.calculate"}
 _ID = re.compile(r"[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)*")
 _WORD = re.compile(r"[a-z0-9äöü]+(?:['-][a-z0-9äöü]+)*")
 WRITE_VERBS = frozenset("setz setze schreib schreibe entferne streich streiche add remove".split())
@@ -152,8 +153,8 @@ def _expand(sentence: object, intent: str, remaining: int) -> Iterator[str]:
         if not words or len(words) > 32 or len(text) > 256 or text in seen:
             raise ValueError("empty, duplicate or oversized expansion")
         seen.add(text)
-        if words.count("{product}") != int(intent == "grocy.stock") or words[0] == "{product}":
-            raise ValueError("stock alone requires one framed {product}")
+        if words.count("{product}") != int(intent in PRODUCT_READS) or words[0] == "{product}":
+            raise ValueError("product reads require one framed {product}")
         if words.count("{expression}") != int(intent == "calculator.calculate") or (
             "{expression}" in words and (len(words) < 2 or words[-1] != "{expression}")
         ):
@@ -208,7 +209,7 @@ def compile_packs(*extra: bytes, disabled: frozenset[str] = frozenset()) -> Snap
             if intent not in READS or mode not in ("exact", "voice", "opt_in"):
                 raise ValueError(f"{rid}: unsupported read or mode")
             if mode != "exact" and (
-                index >= 2 or intent in ("grocy.stock", "calculator.calculate")
+                index >= 2 or intent in PRODUCT_READS or intent == "calculator.calculate"
             ):
                 raise ValueError(f"{rid}: voice requires reviewed built-in")
             rule = Rule(rid, lang, intent, mode, index < 2)
@@ -222,9 +223,9 @@ def compile_packs(*extra: bytes, disabled: frozenset[str] = frozenset()) -> Snap
                 if other:
                     raise ValueError(f"collision: {other.id} and {rid}")
                 definitions[text] = rule
-                if intent in ("grocy.stock", "calculator.calculate"):
+                if intent in PRODUCT_READS or intent == "calculator.calculate":
                     words = tuple(text.split())
-                    pos = words.index("{product}" if intent == "grocy.stock" else "{expression}")
+                    pos = words.index("{product}" if intent in PRODUCT_READS else "{expression}")
                     frames[words[0]].append(Frame(rule, words[:pos], words[pos + 1 :]))
                 else:
                     literals[text].append(rule)

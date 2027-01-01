@@ -12,10 +12,10 @@ import tempfile
 from pathlib import Path
 
 NAME = "hermes-fastpath"
-VERSION = "0.1.0-alpha.4"
+VERSION = "0.1.0-alpha.5.dev.0"
 SOURCE = Path(__file__).absolute().parent / "plugin" / NAME
 ALPHA3 = "84ce973e1f76b367bcbfe2d109892d31ee2a0e4d159670d7de13730777f86182"
-CURRENT = "79aff018ba4b5406ad2c102bf9335088892605104c93d5fea8ac7644a08ca580"
+CURRENT = "ece2ae62f62c5f3568273ab12daf5cbea943ec1e5afda0f627819f4fe8d63d33"
 
 
 def require(ok, message):

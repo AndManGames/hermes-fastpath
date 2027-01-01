@@ -70,7 +70,14 @@ _QUALIFIERS = frozenset(
 )
 
 
-def _valid_product(surface: str) -> bool:
+# A general list question or qualifier is not evidence of a particular product.
+_LIST_QUALIFIERS = frozenset(
+    "was irgendwas irgendetwas etwas schon bereits da drauf hier dies dieser diese "
+    "there anything something everything what already still here on any which".split()
+)
+
+
+def _valid_product(surface: str, *, membership: bool = False) -> bool:
     if not re.fullmatch("[a-zäöü][a-zäöü -]{0,62}", surface):
         return False
     words = re.split("[ -]", surface)
@@ -79,6 +86,7 @@ def _valid_product(surface: str) -> bool:
         and len(words) <= 5
         and all(words)
         and not (shopping.UNSAFE.intersection(words) or _QUALIFIERS.intersection(words))
+        and not (membership and _LIST_QUALIFIERS.intersection(words))
     )
 
 
@@ -105,7 +113,7 @@ def standalone(text: str, language: str, namespace: str) -> Intent | None:
     if not result.candidate:
         return None
     intent = result.candidate.intent
-    return Intent(intent.name, language, intent.slots)
+    return Intent(intent.name, language, intent.slots, intent.plural)
 
 
 def _operands(intent: Intent) -> Arithmetic:
@@ -183,7 +191,8 @@ def decide(
 
     def offer(rule: Rule, repair: str = "", product: Product | None = None) -> None:
         slots = (product.surface,) if product else ()
-        hits.append((Intent(rule.intent, rule.language, slots), product, rule.id, repair))
+        plural = rule.intent == "grocy.contains" and words[0] in ("stehen", "sind", "are")
+        hits.append((Intent(rule.intent, rule.language, slots, plural), product, rule.id, repair))
 
     literal = snapshot.literals.get(text, ())
     for rule in literal:
@@ -208,7 +217,7 @@ def decide(
                 if len(hits) > 16:
                     return Decision(Status.BUDGET_EXCEEDED, reason="candidate_limit")
             continue
-        if not _valid_product(surface):
+        if not _valid_product(surface, membership=frame.rule.intent == "grocy.contains"):
             invalid = True
             continue
         span = capture(start, end)

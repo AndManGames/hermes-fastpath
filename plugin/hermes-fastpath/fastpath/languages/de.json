@@ -1,5 +1,5 @@
 {
-  "schema": 1, "id": "de", "language": "de", "revision": 3,
+  "schema": 1, "id": "de", "language": "de", "revision": 4,
   "rules": [
     {"id":"de.extra.natural-time","intent":"clock.time","sentence":"(wie spät ist es jetzt gerade bitte|kannst du mir die uhrzeit geben|sag mir mal die uhrzeit|wie viel uhr ist gerade|wie viel uhr haben wir denn gerade|sag mir bitte wie viel uhr wir haben)"},
     {"id":"de.extra.date-order","intent":"clock.date","sentence":"(was für ein datum haben wir|was für ein datum haben wir heute|welches datum haben wir denn|was ist heute für ein datum bitte|den wievielten haben wir denn heute|wie ist heute das datum|wie lautet heute das datum)"},
@@ -36,6 +36,7 @@
     {"id":"de.show-list","intent":"grocy.list","sentence":"[bitte] (zeig|zeige) mir [bitte] (die|meine|unsere) einkaufsliste"},
     {"id":"de.list-open","intent":"grocy.list","sentence":"was steht noch auf (der|meiner|unserer) einkaufsliste"},
     {"id":"de.list-ask","intent":"grocy.list","sentence":"(kannst|könntest) du mir [bitte] (die|meine|unsere) einkaufsliste zeigen"},
+    {"id":"de.contains","intent":"grocy.contains","sentence":"(steht|ist|stehen|sind) {product} auf (der|meiner|unserer) einkaufsliste"},
     {"id":"de.stock","intent":"grocy.stock","sentence":"[bitte] (wie viel|wieviel) {product} (haben wir|habe ich|ist) [noch] (auf lager|im vorrat)"},
     {"id":"de.remaining","intent":"grocy.stock","sentence":"(wie viel|wieviel) {product} (haben wir|habe ich) noch [da]"},
     {"id":"de.left","intent":"grocy.stock","sentence":"(wie viel|wieviel) {product} ist [noch] (da|übrig)"},

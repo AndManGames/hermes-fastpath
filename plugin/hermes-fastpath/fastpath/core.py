@@ -38,6 +38,7 @@ class Intent:
     name: str
     language: str
     slots: tuple[str, ...] = ()
+    plural: bool = False
 
 
 @dataclass(frozen=True)

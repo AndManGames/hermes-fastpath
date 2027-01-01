@@ -1,5 +1,5 @@
 {
-  "schema": 1, "id": "en", "language": "en", "revision": 3,
+  "schema": 1, "id": "en", "language": "en", "revision": 4,
   "rules": [
     {"id":"en.extra.time-direct","intent":"clock.time","sentence":"(what time is it now exactly|what time is it at present|can you give me a time check|could i get a time check|what's the time here|what is the time here|what time is it here right now)"},
     {"id":"en.extra.time-indirect","intent":"clock.time","sentence":"(could you please tell me|could you let me know|can you let me know|could you remind me|can you remind me|would you mind telling me) what time it is [now]"},
@@ -42,6 +42,7 @@
     {"id":"en.request-me-aloud","intent":"grocy.list","sentence":"[please] (can|could) you [please] read me (the|my|our) shopping list (aloud|to me)"},
     {"id":"en.groceries","intent":"grocy.list","sentence":"[please] read [off] (my|the|our) grocery list [for me]"},
     {"id":"en.ask-list","intent":"grocy.list","sentence":"(can|could) you [please] show me (my|the|our) shopping list"},
+    {"id":"en.contains","intent":"grocy.contains","sentence":"(is|are) {product} on (the|my|our) shopping list"},
     {"id":"en.stock","intent":"grocy.stock","sentence":"[please] how much {product} do (we|i) have [in stock]"},
     {"id":"en.remaining","intent":"grocy.stock","sentence":"[please] how much {product} is (left|available|in stock)"},
     {"id":"en.stock-left","intent":"grocy.stock","sentence":"how much {product} do (we|i) have left [in stock]"},
