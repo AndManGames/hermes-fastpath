@@ -12,10 +12,10 @@ import tempfile
 from pathlib import Path
 
 NAME = "hermes-fastpath"
-VERSION = "0.1.0-alpha.5.dev.0"
+VERSION = "0.1.0-alpha.5"
 SOURCE = Path(__file__).absolute().parent / "plugin" / NAME
-ALPHA3 = "84ce973e1f76b367bcbfe2d109892d31ee2a0e4d159670d7de13730777f86182"
-CURRENT = "7ecd542d4f2aa766bf369c293c402488df08346cf6c475c4a1b162c5bb825191"
+ALPHA4 = "79aff018ba4b5406ad2c102bf9335088892605104c93d5fea8ac7644a08ca580"
+CURRENT = "f74bd4c8cd9d956555fe67188b874a194182ed4873c3ce068f20c90e1e04a884"
 
 
 def require(ok, message):
@@ -102,26 +102,35 @@ def run(home, action, args):
         package(dest, CURRENT)
         return cli(["--profile", str(home), "doctor"])
     if action != "install":
-        package(dest, ALPHA3 if action == "upgrade" else CURRENT)
+        package(dest, ALPHA4 if action == "upgrade" else CURRENT)
     else:
         require(not dest.exists(), "already installed")
-    saved = check_path(home / "fastpath-alpha3-backup")
+    saved = check_path(home / "fastpath-alpha4-backup")
     source, digest = SOURCE, CURRENT
     if action != "remove":
         raw = options(config)
+        data = home / "plugin-data" / NAME
         if action in ("upgrade", "restore"):
             require(
-                raw.get("writes") is False and "voice_opt_ins" not in raw,
-                "require explicit writes: false and Alpha.3-compatible settings",
+                raw.get("writes") is False
+                and not {"writer_actions", "gadget_local_grocy"}.intersection(raw)
+                and not {"grocy.contains", "grocy.purchase", "grocy.consume"}.intersection(
+                    raw.get("intents", [])
+                ),
+                "require explicit writes: false and Alpha.4-compatible settings",
+            )
+            store = Store(data)
+            require(
+                store.active().base == "defaults" and not store.draft().token,
+                "finish drafts and select defaults before switching language resources",
             )
         if action == "restore":
-            source, digest = saved, ALPHA3
+            source, digest = saved, ALPHA4
         else:
-            data = home / "plugin-data" / NAME
             load(data)
             Store(data).draft().compile()
     if action == "upgrade" and saved.exists():
-        package(saved, ALPHA3)
+        package(saved, ALPHA4)
     plugins.mkdir(mode=0o700, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fastpath-stage-", dir=home) as stage:
         incoming = Path(stage) / NAME

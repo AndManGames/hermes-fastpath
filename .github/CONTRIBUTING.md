@@ -11,7 +11,7 @@ Use a new pair with the language, desired intent, expected slots and input type.
 
 ## From idea to pull request
 
-1. Check [open issues](https://github.com/AndManGames/hermes-fastpath/issues). Discuss changes to recognition or behavior before implementation. This alpha is limited to six read-only actions. No writes, executable packs, new integrations, global spelling repairs or automatic learning.
+1. Check [open issues](https://github.com/AndManGames/hermes-fastpath/issues). Discuss changes to recognition or behavior before implementation. Keep all seven reads and the separate Linux writer boundary intact. No new writes, executable packs, integrations, global spelling repairs or automatic learning.
 2. Fork the repository, create a short-lived branch from `main`, and keep the change focused. Use original examples under MIT, with provenance. Do not copy a third-party language corpus.
 3. For a language change, start in [the language resources](../plugin/hermes-fastpath/fastpath/languages) and [the contrast tests](../tests/test_language_delta.py). Include text and synthetic voice cases, ambiguous slots, negation, filters and a close unrelated command. Check the [package pin instructions](../CONTRIBUTING.md) after reviewing every runtime change. Do not weaken the installer or rewrite historical release checksums.
 4. Open a PR against `main`. Explain the user-visible difference and include test results. Resolve conversations, update your branch when necessary and wait for **Verify FastPath**. Keep the original commits. Only **@AndManGames** merges, using a merge commit. The owner checks workflow, dependency and permission changes before running or merging untrusted code.
@@ -44,7 +44,7 @@ python -B -c "from hermes_sdk.testing import TestHost"
 python -B -m pytest -q tests .github/test_repository.py --cov=plugin/hermes-fastpath/fastpath --cov-fail-under=90
 ```
 
-[CI](workflows/ci.yml) runs the suite on Windows and Linux for each supported Python minor, including admission, read-only transport, parser contrasts, teaching, storage, permissions, installation and rollback. Formatting and strict typing run on 3.14. One OS-specific test and the private legacy upgrade fixture are expected skips per public run. Full Hermes delivery, hardware, real credentials and the private upgrade fixture are **not** public CI jobs.
+[CI](workflows/ci.yml) runs the suite on Windows and Linux for each supported Python minor, including admission, read-only transport, parser contrasts, teaching, storage, permissions, installation and rollback. Formatting and strict typing run on 3.14. One OS-specific test and the optional Alpha.4 upgrade fixture are expected skips per public run. Full Hermes delivery, hardware, real credentials and the Alpha.4 upgrade fixture are **not** public CI jobs.
 
 ## Project conventions
 

@@ -1,4 +1,4 @@
-"""Exercise the unpacked release entry point, including an optional private upgrade fixture."""
+"""Exercise the unpacked release entry point, including an optional published upgrade fixture."""
 
 import hashlib
 import json
@@ -93,7 +93,7 @@ def test_interrupted_switch_recovers(tmp_path, monkeypatch):
     dest = home / "plugins" / install.NAME
     shutil.copytree(install.SOURCE, dest)
     old = Path.rename
-    monkeypatch.setattr(install, "ALPHA3", install.CURRENT)
+    monkeypatch.setattr(install, "ALPHA4", install.CURRENT)
 
     def fail_stage(path, target):
         if path.parent.name.startswith("fastpath-stage-"):
@@ -106,10 +106,22 @@ def test_interrupted_switch_recovers(tmp_path, monkeypatch):
     install.package(dest, install.CURRENT)
 
 
-def test_legacy_rehearsal(tmp_path):
-    legacy = os.environ.get("FASTPATH_SYNTHETIC_ALPHA3")
+@pytest.mark.parametrize(
+    "option", ["writer_actions: []", "gadget_local_grocy: false", "intents: [grocy.contains]"]
+)
+def test_refuse_new_settings_on_restore(tmp_path, option):
+    home = tmp_path / "profile"
+    profile(home)
+    run(home, "--stopped", "install")
+    (home / "config.yaml").write_bytes(CONFIG + b"          " + option.encode() + b"\n")
+    assert "Alpha.4-compatible" in run(home, "--stopped", "restore", status=2).stderr
+    install.package(home / "plugins" / install.NAME, install.CURRENT)
+
+
+def test_alpha4_rehearsal(tmp_path):
+    legacy = os.environ.get("FASTPATH_ALPHA4")
     if not legacy:
-        pytest.skip("private Alpha.3 fixture not provided")
+        pytest.skip("published Alpha.4 fixture not provided")
     home = tmp_path / "profile"
     data = profile(home)
     dest = home / "plugins" / install.NAME
@@ -117,12 +129,14 @@ def test_legacy_rehearsal(tmp_path):
     config = home / "config.yaml"
     config.write_bytes(CONFIG.replace(b"false", b"true"))
     run(home, "--stopped", "upgrade", status=2)
-    install.package(dest, install.ALPHA3)
+    install.package(dest, install.ALPHA4)
     config.write_bytes(CONFIG)
     run(home, "--stopped", "upgrade")
     run(home, "cli", "pack", "import", ROOT / "examples/pantry.json")
     run(home, "cli", "activate")
     selected = json.loads(run(home, "verify").stdout)["active_revision"]
+    assert "select defaults" in run(home, "--stopped", "restore", status=2).stderr
+    run(home, "cli", "rollback", "defaults")
     db = data / "commands-v1/state.sqlite"
     before = hashlib.sha256(db.read_bytes()).digest()
     config.write_bytes(CONFIG.replace(b"false", b"true"))
@@ -130,10 +144,11 @@ def test_legacy_rehearsal(tmp_path):
     install.package(dest, install.CURRENT)
     config.write_bytes(CONFIG)
     run(home, "--stopped", "restore")
-    install.package(dest, install.ALPHA3)
+    install.package(dest, install.ALPHA4)
     run(home, "--stopped", "upgrade")
-    assert json.loads(run(home, "verify").stdout)["active_revision"] == selected
     assert hashlib.sha256(db.read_bytes()).digest() == before
+    run(home, "cli", "rollback", selected)
+    assert json.loads(run(home, "verify").stdout)["active_revision"] == selected
     assert (
         config.read_bytes() == CONFIG and (data / "writes.sqlite").read_bytes() == b"pending fence"
     )

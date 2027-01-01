@@ -9,7 +9,7 @@
 ## Review checklist
 
 - [ ] I used synthetic examples only. No raw logs, credentials, personal transcripts, device identifiers or real inventory.
-- [ ] This preserves the six read-only actions, admission checks and ordinary Hermes fallback.
+- [ ] This preserves the seven reads, default-deny writer grants, admission checks and documented fallback.
 - [ ] I ran the relevant checks in an isolated environment and reported anything I couldn't run.
 - [ ] I updated tests and docs where relevant and have the right to contribute this material under MIT.
 
