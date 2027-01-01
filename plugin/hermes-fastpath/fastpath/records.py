@@ -142,10 +142,11 @@ def contains_reply(
             if present
             else f"Nein, {product} {verb} nicht auf deiner Einkaufsliste."
         )
+    verb = "are" if plural else "is"
     return (
-        f"Yes, {product} is on your shopping list."
+        f"Yes, {product} {verb} on your shopping list."
         if present
-        else f"No, {product} is not on your shopping list."
+        else f"No, {product} {verb} not on your shopping list."
     )
 
 

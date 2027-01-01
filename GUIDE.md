@@ -75,7 +75,7 @@ For Grocy, review [security](SECURITY.md), restrict sources, add `grocy` to inte
 
 The published Alpha.4 ZIP does not include `grocy.contains`. In the development source, enabling Grocy without an intent allowlist includes this additional read. If you restrict `intents`, add `grocy.contains` explicitly to allow it. It requires a verified `list_id`. The same `{product}` slot works in personal rules.
 
-Try “Is tea on my shopping list?” or “Sind Nudeln auf der Einkaufsliste?” using a catalog name or a verified alias. FastPath checks fresh lists, rows and products. Only an open row linked to that product on the selected list counts. A known, active product with no matching open row gets a negative answer only if all open rows can be accounted for. Free text and missing links cannot prove absence. Unknown or ambiguous names get an uncertain answer, not a guess. No unrelated notes are spoken. Unsupported phrasing and disabled intents still fall through to Hermes.
+Try “Is tea on my shopping list?”, “Are peas on our shopping list?” or “Sind Nudeln auf der Einkaufsliste?” using a catalog name or a verified alias. FastPath checks fresh lists, rows and products. Only an open row linked to that product on the selected list counts. A known, active product with no matching open row gets a negative answer only if all open rows can be accounted for. Free text and missing links cannot prove absence. Unknown or ambiguous names get an uncertain answer, not a guess. No unrelated notes are spoken. Unsupported phrasing and disabled intents still fall through to Hermes.
 
 ## Personal Command Packs
 

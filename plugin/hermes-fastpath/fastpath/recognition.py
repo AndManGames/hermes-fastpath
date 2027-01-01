@@ -191,11 +191,7 @@ def decide(
 
     def offer(rule: Rule, repair: str = "", product: Product | None = None) -> None:
         slots = (product.surface,) if product else ()
-        plural = (
-            rule.intent == "grocy.contains"
-            and rule.language == "de"
-            and words[0] in ("stehen", "sind")
-        )
+        plural = rule.intent == "grocy.contains" and words[0] in ("stehen", "sind", "are")
         hits.append((Intent(rule.intent, rule.language, slots, plural), product, rule.id, repair))
 
     literal = snapshot.literals.get(text, ())

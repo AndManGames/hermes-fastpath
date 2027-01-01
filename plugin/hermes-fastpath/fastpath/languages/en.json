@@ -42,7 +42,7 @@
     {"id":"en.request-me-aloud","intent":"grocy.list","sentence":"[please] (can|could) you [please] read me (the|my|our) shopping list (aloud|to me)"},
     {"id":"en.groceries","intent":"grocy.list","sentence":"[please] read [off] (my|the|our) grocery list [for me]"},
     {"id":"en.ask-list","intent":"grocy.list","sentence":"(can|could) you [please] show me (my|the|our) shopping list"},
-    {"id":"en.contains","intent":"grocy.contains","sentence":"is {product} on (the|my|our) shopping list"},
+    {"id":"en.contains","intent":"grocy.contains","sentence":"(is|are) {product} on (the|my|our) shopping list"},
     {"id":"en.stock","intent":"grocy.stock","sentence":"[please] how much {product} do (we|i) have [in stock]"},
     {"id":"en.remaining","intent":"grocy.stock","sentence":"[please] how much {product} is (left|available|in stock)"},
     {"id":"en.stock-left","intent":"grocy.stock","sentence":"how much {product} do (we|i) have left [in stock]"},

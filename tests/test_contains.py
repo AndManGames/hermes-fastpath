@@ -47,6 +47,16 @@ def test_only_three_gets_and_no_unrelated_notes(api, tmp_path, text, reply):
     ]
 
 
+def test_english_plural(api, tmp_path):
+    url, handler = api
+    handler.rows["objects/products"][0]["name"] = "Peas"
+    router = build(Settings(list_id=2), tmp_path, url, "fixture")
+    question = "Are peas on our shopping list?"
+    assert router.route(question) == "Yes, Peas are on your shopping list."
+    handler.entries.clear()
+    assert router.route(question) == "No, Peas are not on your shopping list."
+
+
 def test_refresh_and_exact_alias(api, tmp_path):
     url, handler = api
     options = Settings.parse({"list_id": 2, "aliases": {"Tea": 8}, "intents": ["grocy.contains"]})
