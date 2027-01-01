@@ -74,6 +74,27 @@ def test_broker_actions_are_independent(action, command):
         json.loads('{"list":1,"list":2}', object_pairs_hook=unique)
 
 
+@pytest.mark.parametrize(
+    "bad", [{"product": 8}, {"product_id": 0}, {"product_id": True}, {"aliases": {"reis": False}}]
+)
+def test_invalid_pins_never_expand_list_scope(bad):
+    cfg = {"list": 2, "source": "a" * 64, "actions": ["add"]}
+    with pytest.raises(Refuse):
+        authorize(cfg | bad, "setze 2 packungen reis auf die einkaufsliste")
+
+
+@pytest.mark.parametrize("response", [b"removed", b"consumed", b"absent", b"unexpected"])
+def test_wrong_operation_response_is_uncertain(monkeypatch, response):
+    gate = Admissions(Settings.parse(OPTIONS))
+    receipt = Receipt(SOURCE, "token", None, monotonic() + 30)
+    monkeypatch.setattr(writer, "SOCKET", type("Fixture", (), {"is_socket": lambda self: True})())
+    monkeypatch.setattr(writer, "exchange", lambda payload: response)
+    assert (
+        writer.shopping_change(gate, receipt, TEXT, Request("token", lambda: False))
+        == writer.UNKNOWN
+    )
+
+
 def test_admission_denials_and_lost_reply_never_resend(monkeypatch):
     gate = Admissions(Settings.parse(OPTIONS))
     receipt = Receipt(SOURCE, "token", None, monotonic() + 30)

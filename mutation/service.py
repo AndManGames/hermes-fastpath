@@ -16,14 +16,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / "plugin/hermes-fastpath")]
 
 
 from mutation.add_only import LINES, READS, counted, execute  # noqa: E402
-from mutation.gate import require  # noqa: E402
+from mutation.gate import require, unique, validate_scope  # noqa: E402
 from mutation.inventory import execute_stock, parse  # noqa: E402
-
-
-def unique(pairs):
-    obj = dict(pairs)
-    require(len(obj) == len(pairs))
-    return obj
 
 
 def listener(port):
@@ -163,10 +157,8 @@ def remove_one(command, expected, expires):
 def authorize(cfg, command):
     actions = cfg.get("actions")
     require(type(actions) is list and set(actions) <= {"add", "remove", "purchase", "consume"})
-    require(type(cfg["list"]) is int and cfg["list"] > 0)
+    validate_scope(cfg, {"gateway_uid", "port", "key", "source", "actions"})
     require(re.fullmatch("[a-f0-9]{64}", cfg["source"]))
-    if "product_id" in cfg:
-        require(type(cfg["product_id"]) is int and cfg["product_id"] > 0)
     action = parse(command)[1] if command.startswith("buche ") else counted(command).action
     require(action in actions)
     return action
@@ -191,6 +183,8 @@ def serve(conn, cfg, directory):
     if authorize(cfg, request["command"]) in ("purchase", "consume"):
         path = Path(os.environ["CREDENTIALS_DIRECTORY"]) / "inventory"
         stock = json.loads(path.read_bytes(), object_pairs_hook=unique)
+        require(set(stock) == {"key", "uid", "product", "name", "location", "unit"})
+        require(all(type(stock[k]) is int and stock[k] > 0 for k in ("uid", "unit")))
         require(stock["key"] != cfg.get("key"))
         result = execute_stock(
             SelectedStock(cfg, stock), directory, cfg, stock, request, lambda: not poll.poll(0)

@@ -84,6 +84,24 @@ def require(ok: object) -> None:
         raise Refuse()
 
 
+def unique(pairs):
+    obj = dict(pairs)
+    require(len(obj) == len(pairs))
+    return obj
+
+
+def validate_scope(cfg, extra):
+    # Never silently turn a misspelled or invalid product pin into catalog-wide access.
+    require(set(cfg) <= {"list", "name", "aliases", "product_id"} | extra)
+    require(type(cfg["list"]) is int and cfg["list"] > 0)
+    if "product_id" in cfg:
+        require(type(cfg["product_id"]) is int and cfg["product_id"] > 0)
+    aliases = cfg.get("aliases", {})
+    require(type(aliases) is dict)
+    for name, key in aliases.items():
+        require(name and norm(name) == name and type(key) is int and key > 0)
+
+
 def fingerprint(value: object) -> str:
     data = json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":"))
     return hashlib.sha256(data.encode()).hexdigest()

@@ -15,7 +15,7 @@ NAME = "hermes-fastpath"
 VERSION = "0.1.0-alpha.5.dev.0"
 SOURCE = Path(__file__).absolute().parent / "plugin" / NAME
 ALPHA3 = "84ce973e1f76b367bcbfe2d109892d31ee2a0e4d159670d7de13730777f86182"
-CURRENT = "c8867426c853667c2798e3bec5869c0654461b4a8d88d913f6d84293de11772a"
+CURRENT = "4ac296372f8f7fb5b25608f9853d54f7562b9a7d6b712b3c98da283246982ed6"
 
 
 def require(ok, message):

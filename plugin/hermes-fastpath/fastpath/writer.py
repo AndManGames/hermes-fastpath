@@ -14,6 +14,12 @@ from .shopping import UNSAFE
 SOCKET = Path("/run/fastpath-writer.sock")
 REFUSED = "Ich habe nichts geändert. Bitte prüfe Produkt, Menge und Einheit."
 UNKNOWN = "Das Ergebnis ist unklar. Bitte prüfe die Einkaufsliste."
+OUTCOMES = {
+    "grocy.add": (b"verified", b"present"),
+    "grocy.remove": (b"removed", b"absent"),
+    "grocy.purchase": (b"purchased", b"recent"),
+    "grocy.consume": (b"consumed", b"recent", b"insufficient"),
+}
 ANSWERS = {
     b"purchased": "Einkauf gebucht und Bestand geprüft.",
     b"consumed": "Verbrauch gebucht und Bestand geprüft.",
@@ -116,7 +122,10 @@ def shopping_change(
         if " auf die einkaufsliste" in text or (imperative and " einkaufs" in text):
             return REFUSED
         return None
-    if not SOCKET.is_socket():
+    try:
+        if not SOCKET.is_socket():
+            return REFUSED
+    except OSError:
         return REFUSED
     intent = "grocy.remove" if command.startswith("entferne ") else "grocy.add"
     stock = command.startswith("buche ")
@@ -153,9 +162,9 @@ def shopping_change(
         result = exchange(payload)
     except (OSError, ValueError):
         result = b"uncertain"
-    log.info(
-        "FastPath gadget %s result=%s", intent, result.decode() if result in ANSWERS else "unknown"
-    )
+    if result not in (b"blocked", b"refused", b"uncertain") and result not in OUTCOMES[intent]:
+        result = b"uncertain"
+    log.info("FastPath gadget %s result=%s", intent, result.decode())
     count = command.split()[1]
     if stock:
         if result in (b"purchased", b"consumed"):
