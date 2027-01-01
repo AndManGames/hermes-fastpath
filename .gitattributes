@@ -1,4 +1,5 @@
 # The package installer verifies exact source bytes.
 plugin/hermes-fastpath/** text eol=lf
+mutation/** text eol=lf
 benchmarks/d02/** text eol=lf
 benchmarks/d03/** text eol=lf

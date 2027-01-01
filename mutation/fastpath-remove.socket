@@ -1,0 +1,14 @@
+[Unit]
+Description=FastPath conditional removal (writer only)
+
+[Socket]
+ListenStream=/run/fastpath-remove.sock
+SocketUser=root
+SocketGroup=fastpath-writer
+SocketMode=0660
+Accept=yes
+MaxConnections=1
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

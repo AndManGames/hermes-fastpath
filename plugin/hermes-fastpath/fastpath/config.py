@@ -14,6 +14,8 @@ NAMES = (
     "grocy.contains",
     "grocy.add",
     "grocy.remove",
+    "grocy.purchase",
+    "grocy.consume",
 )
 DEFAULTS = ("clock", "calculator", "grocy")
 
@@ -39,6 +41,7 @@ class Settings:
     languages: tuple[str, ...] = ("de", "en")
     timezone: ZoneInfo | None = None
     writes: bool = False
+    writer_actions: tuple[str, ...] = ()
     list_id: int | None = None
     timeout: float = 2.0
     aliases: dict[str, int] = field(default_factory=dict)
@@ -63,6 +66,7 @@ class Settings:
             "voice_opt_ins": ("de.time-das", "de.hours-das"),
             "integrations": DEFAULTS,
             "intents": NAMES,
+            "writer_actions": ("add", "remove", "purchase", "consume"),
         }.items():
             if key in data:
                 data[key] = strings(data[key], allowed)
@@ -88,6 +92,16 @@ class Settings:
         if len(data["aliases"]) != len(aliases):
             raise ValueError("duplicate alias")
         settings = cls(**data)
+        if settings.writer_actions and not (
+            settings.senders
+            and len(settings.senders) == 1
+            and settings.chats == settings.senders
+            and settings.list_id
+            and "gadget" in settings.platforms
+            and "grocy" in settings.integrations
+            and "de" in settings.languages
+        ):
+            raise ValueError("writer requires one explicit Gadget sender/chat and list")
         if settings.writes:
             raise ValueError("FastPath is read-only; explicitly set writes: false")
         return settings
