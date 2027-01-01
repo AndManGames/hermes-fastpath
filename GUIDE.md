@@ -77,6 +77,12 @@ The published Alpha.4 ZIP does not include `grocy.contains`. In the development 
 
 Try “Is tea on my shopping list?”, “Are peas on our shopping list?” or “Sind Nudeln auf der Einkaufsliste?” using a catalog name or a verified alias. FastPath checks fresh lists, rows and products. Only an open row linked to that product on the selected list counts. A known, active product with no matching open row gets a negative answer only if all open rows can be accounted for. Free text and missing links cannot prove absence. Unknown or ambiguous names get an uncertain answer, not a guess. No unrelated notes are spoken. Unsupported phrasing and disabled intents still fall through to Hermes.
 
+### Keep failed Gadget reads local (development source)
+
+Set `gadget_local_grocy: true` under plugin options to answer a failed admitted Gadget list, membership or stock read with local uncertainty instead of handing the request to Hermes. There is no second network attempt. With German membership enabled, this also stops otherwise unmatched phrases containing “auf der Einkaufsliste”, “auf meiner Einkaufsliste” or “auf unserer Einkaufsliste” (including ambiguous or negated questions). This can suppress unrelated questions containing those words. It grants no permissions and is independent of the writer.
+
+Default `false` preserves ordinary fallback. This is not a general privacy filter: other platforms, missing admission, cancellation, disabled integrations, malformed input or plugin failure can still reach Hermes. Restrict other tools independently.
+
 ### Optional Grocy writer (development source, Linux only)
 
 Leave `writer_actions` unset for read-only behavior. `writes: true` remains invalid. The separate [writer setup and recovery guide](mutation/README.md) covers German Gadget commands, independent permissions, durable replay protection and verification. Do not enable delegation on a shared or untrusted gateway. Personal rules cannot grant it.

@@ -42,6 +42,7 @@ class Settings:
     timezone: ZoneInfo | None = None
     writes: bool = False
     writer_actions: tuple[str, ...] = ()
+    gadget_local_grocy: bool = False
     list_id: int | None = None
     timeout: float = 2.0
     aliases: dict[str, int] = field(default_factory=dict)
@@ -55,7 +56,7 @@ class Settings:
         if not isinstance(raw, dict) or raw.keys() - {f.name for f in fields(cls)}:
             raise ValueError("invalid options or unknown key")
         data = raw.copy()
-        for key in ("enabled", "writes", "verbose", "metrics", "diagnostics"):
+        for key in ("enabled", "writes", "verbose", "metrics", "diagnostics", "gadget_local_grocy"):
             if key in data and type(data[key]) is not bool:
                 raise ValueError(key)
         for key, allowed in {

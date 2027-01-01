@@ -154,6 +154,55 @@ def test_unsupported_membership_and_disabled_intents_keep_ordinary_fallback():
         assert fire(limited, "Steht Tee auf der Einkaufsliste?") == [None]
 
 
+def test_opt_in_gadget_read_failure_is_terminal_without_retry():
+    from tests.loopback import server
+
+    with (
+        server() as (base, api),
+        host(
+            {"list_id": 2, "gadget_local_grocy": True},
+            secrets={"GROCY_URL": base, "GROCY_API_KEY": "fixture"},
+        ) as h,
+    ):
+        api.failure = (503, b"unavailable")
+        for query in (
+            "Lies mir die Einkaufsliste vor.",
+            "Wie viel Tee haben wir noch?",
+            "How much tea do we have in stock?",
+        ):
+            api.calls.clear()
+            assert fire(h, query, admit=False) == [None]
+            assert not api.calls
+            reply = (
+                "I can't verify that right now."
+                if query.startswith("How")
+                else "Das kann ich gerade nicht zuverlässig feststellen."
+            )
+            assert fire(h, query) == [{"action": "block", "message": reply}]
+            assert api.calls and len(api.calls) == len(set(api.calls))
+        assert fire(h, "Wie wird Tee angebaut?") == [None]
+
+
+def test_local_grocy_scope_is_admitted_gadget_only():
+    question = '"Sind Nudeln und Reis auf meiner Einkaufsliste?"\n[User sent audio: fixture.wav]'
+    options = {"list_id": 2, "gadget_local_grocy": True}
+    with host(options) as h:
+        assert fire(h, question, admit=False) == [None]
+        assert fire(h, question) == [
+            {"action": "block", "message": "Das kann ich nicht eindeutig feststellen."}
+        ]
+        assert fire(h, "Sind Nudeln gesund?") == [None]
+    for limited in (
+        {"integrations": ["clock"]},
+        {"intents": ["grocy.list"]},
+        {"languages": ["en"]},
+    ):
+        with host(options | limited) as h:
+            assert fire(h, question) == [None]
+    with host(options | {"platforms": ["telegram"]}, platform="telegram") as h:
+        assert fire(h, question, platform="telegram") == [None]
+
+
 def test_clock_alias_requires_audio_and_enabled_english_clock():
     with host() as h:
         assert fire(h, "What time it is.") == [None]

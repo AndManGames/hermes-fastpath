@@ -103,4 +103,38 @@ def before_start(ctx: HookContext, event: TurnInput) -> BlockTurn | None:
         if result is not None:
             return BlockTurn(result)
     reply = router.route(event.user_message, request)
-    return BlockTurn(reply) if reply else None
+    if reply:
+        return BlockTurn(reply)
+    if (
+        gate.settings.gadget_local_grocy
+        and event.platform == "gadget"
+        and "grocy" in router.namespaces
+        and not request.cancelled()
+    ):
+        return _local_read_miss(router, event.user_message)
+    return None
+
+
+def _local_read_miss(router: Router, message: str) -> BlockTurn | None:
+    # Recheck the admitted frame only. Never retry I/O or infer a negative answer.
+    parsed = transcript(message)
+    if not parsed or not router.engine:
+        return None
+    hit = router.engine(*parsed, message).candidate
+    if hit and hit.intent.name in ("grocy.list", "grocy.stock", "grocy.contains"):
+        return BlockTurn(
+            "Das kann ich gerade nicht zuverlässig feststellen."
+            if hit.intent.language == "de"
+            else "I can't verify that right now."
+        )
+    if (
+        not hit
+        and "de" in router.languages
+        and (router.intents is None or "grocy.contains" in router.intents)
+        and any(
+            f" auf {article} einkaufsliste " in f" {parsed[0]} "
+            for article in ("der", "meiner", "unserer")
+        )
+    ):
+        return BlockTurn("Das kann ich nicht eindeutig feststellen.")
+    return None
