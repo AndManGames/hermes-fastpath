@@ -70,6 +70,9 @@ Tested with Hermes Agent v1.1.1, SDK 0.1.0-beta and Gadget. Standalone: CPython 
 | Calculate | What is 20% of 80? | Was ist 5 mal 3? |
 | Shopping list | Read my shopping list. | Was steht auf meiner Einkaufsliste? |
 | Stock | How much milk do we have in stock? | Wie viel Milch haben wir auf Lager? |
+| On the list? (development only) | Is tea on my shopping list? | Sind Nudeln auf der Einkaufsliste? |
+
+[Shopping-list membership](../GUIDE.md#shopping-list-membership-in-development-source-only) is not part of the Alpha.4 ZIP. It checks a single product without reading out unrelated items.
 
 **Optional Grocy reads** send direct network GET requests outside Hermes tool approval. Hermes supplies the active profile's `GROCY_URL` and `GROCY_API_KEY`. Use a trusted HTTPS endpoint: HTTP exposes the key and data.
 

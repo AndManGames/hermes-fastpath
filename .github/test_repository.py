@@ -32,6 +32,7 @@ def test_all_documented_routes_in_both_languages():
         "calculator.calculate",
         "grocy.list",
         "grocy.stock",
+        "grocy.contains",
     ]
     table = README.split("## Supported commands")[1].split("\n\n")[1]
     for row, intent in zip(table.splitlines()[2:], intents, strict=True):

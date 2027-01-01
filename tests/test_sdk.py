@@ -94,6 +94,66 @@ def test_clock_alias_is_not_a_substring(command):
         assert fire(h, f'"{command}"\n[User sent audio: fixture.wav]') == [None]
 
 
+def test_contains_requires_admission_and_returns_only_the_requested_item():
+    from tests.loopback import server
+
+    with (
+        server() as (base, api),
+        host({"list_id": 2}, secrets={"GROCY_URL": base, "GROCY_API_KEY": "fixture"}) as h,
+    ):
+        api.rows["objects/products"][0]["active"] = 1
+        api.entries.append(dict(id=1, shopping_list_id=2, product_id=8, amount=1, done=0))
+        msg = '"Steht Tea auf der Einkaufsliste?"\n[User sent audio: fixture.wav]'
+        assert fire(h, msg, admit=False) == [None]
+        assert not api.calls
+        assert fire(h, msg) == [
+            {"action": "block", "message": "Ja, Tea steht auf deiner Einkaufsliste."}
+        ]
+        assert len(api.calls) == 3
+
+
+@pytest.mark.parametrize("verb", ["Stehen", "Sind"])
+def test_plural_membership_stays_local_for_both_results(verb):
+    from tests.loopback import server
+
+    with (
+        server() as (base, api),
+        host({"list_id": 2}, secrets={"GROCY_URL": base, "GROCY_API_KEY": "fixture"}) as h,
+    ):
+        api.rows["objects/products"] = [dict(id=8, name="Nudeln", active=1)]
+        msg = f'"{verb} Nudeln auf meiner Einkaufsliste?"\n[User sent audio: fixture.wav]'
+        assert fire(h, msg, admit=False) == [None]
+        assert not api.calls
+        assert fire(h, msg) == [
+            {"action": "block", "message": "Nein, Nudeln stehen nicht auf deiner Einkaufsliste."}
+        ]
+        api.entries.append(dict(id=1, shopping_list_id=2, product_id=8, amount=1, done=0))
+        assert fire(h, msg) == [
+            {"action": "block", "message": "Ja, Nudeln stehen auf deiner Einkaufsliste."}
+        ]
+        assert len(api.calls) == 6 and all(method == "GET" for method, _ in api.calls)
+
+
+def test_unsupported_membership_and_disabled_intents_keep_ordinary_fallback():
+    from tests.loopback import server
+
+    with (
+        server() as (base, api),
+        host({"list_id": 2}, secrets={"GROCY_URL": base, "GROCY_API_KEY": "fixture"}) as h,
+    ):
+        for question in (
+            "Sind Nudeln und Reis auf meiner Einkaufsliste?",
+            "Stehen Nudeln nicht auf der Einkaufsliste?",
+            "Habe ich Nudeln auf meiner Einkaufsliste?",
+        ):
+            msg = f'"{question}"\n[User sent audio: fixture.wav]'
+            assert fire(h, msg) == [None]
+        assert not api.calls
+        assert fire(h, "Sind Nudeln gesund?") == [None]
+    with host({"list_id": 2, "intents": ["grocy.list"]}) as limited:
+        assert fire(limited, "Steht Tee auf der Einkaufsliste?") == [None]
+
+
 def test_clock_alias_requires_audio_and_enabled_english_clock():
     with host() as h:
         assert fire(h, "What time it is.") == [None]

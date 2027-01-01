@@ -1,6 +1,6 @@
 name: hermes-fastpath
 label: Hermes FastPath
-version: 0.1.0-alpha.4
+version: 0.1.0-alpha.5.dev.0
 description: Read-only deterministic English and German clock, arithmetic and Grocy replies for admitted gateway messages.
 author: Hermes FastPath contributors
 license: MIT

@@ -8,9 +8,11 @@ from time import monotonic, perf_counter
 
 from .config import Settings
 from .core import Intent, Request, log
-from .records import index, items, resolve, shopping_reply, stock_reply
+from .records import contains_reply, index, items, resolve, shopping_reply, stock_reply
 from .shopping import MUTATIONS
 from .transport import Transport
+
+LIST_READS = frozenset({"grocy.list", "grocy.contains"})
 
 
 def _get_pair(
@@ -59,10 +61,19 @@ class Grocy:
                 if intent.language == "de"
                 else "Read-only mode. No change made."
             )
-        if intent.name not in ("grocy.list", "grocy.stock") or request.cancelled():
+        if request.cancelled() or (intent.name not in LIST_READS and intent.name != "grocy.stock"):
             return None
+        uncertain = None
+        if intent.name == "grocy.contains":
+            uncertain = (
+                "Das kann ich nicht eindeutig feststellen."
+                if intent.language == "de"
+                else "I can't tell for sure."
+            )
+            if not self.settings.list_id:
+                return uncertain
         if not self.capacity.acquire(blocking=False):
-            return None
+            return uncertain
         deadline = monotonic() + min(self.settings.timeout * 5, 10.0)
         stop, done = Event(), Event()
         answer: str | None = None
@@ -79,7 +90,7 @@ class Grocy:
                     client = self.connect(cancelled)
                     cleanup.callback(client.close)
                     if (
-                        intent.name == "grocy.list"
+                        intent.name in LIST_READS
                         and self.settings.list_id
                         and self.capacity.acquire(blocking=False)
                     ):
@@ -103,7 +114,7 @@ class Grocy:
             while not done.wait(0.025):
                 if cancelled() or request.cancelled():
                     return None
-            return None if cancelled() or request.cancelled() else answer
+            return None if cancelled() or request.cancelled() else (answer or uncertain)
         finally:
             stop.set()
             if not done.is_set():
@@ -119,7 +130,7 @@ class Grocy:
         cancelled: Callable[[], bool],
     ) -> str | None:
         de = intent.language == "de"
-        if intent.name == "grocy.list":
+        if intent.name in LIST_READS:
             list_id = self.settings.list_id
             if list_id is None or cancelled():
                 return None
@@ -129,10 +140,20 @@ class Grocy:
             if cancelled() or list_id not in index(lists):
                 return None
             entries = [e for e in items(rows, list_id) if not e.done]
-            need_products = any(e.product for e in entries)
-            need_units = any(e.quantity and (e.product or e.unit) for e in entries)
             if cancelled():
                 return None
+            if intent.name == "grocy.contains":
+                products = index(client.request("GET", "objects/products"))
+                return contains_reply(
+                    entries,
+                    products,
+                    intent.slots[0],
+                    self.settings.aliases,
+                    de,
+                    plural=intent.plural,
+                )
+            need_products = any(e.product for e in entries)
+            need_units = any(e.quantity and (e.product or e.unit) for e in entries)
             if need_products and need_units:
                 products_raw, units_raw = _get_pair(
                     client, "objects/products", "objects/quantity_units", spare

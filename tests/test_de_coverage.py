@@ -13,7 +13,7 @@ def voice(text: str) -> str:
 def test_german_resource_growth_is_bounded_and_versioned():
     pack = parse_pack(Path("plugin/hermes-fastpath/fastpath/languages/de.json").read_bytes())
     snapshot = compile_packs()
-    assert pack["revision"] == 3
+    assert pack["revision"] == 4
     assert len(pack["rules"]) <= 256
     assert snapshot.count <= 4096
     assert max(map(len, snapshot.frames.values())) <= 128
