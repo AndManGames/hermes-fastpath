@@ -23,12 +23,16 @@ from mutation.inventory import execute_stock, parse  # noqa: E402
 def listener(port):
     # Require a root-owned listener before and after connecting.
     sockets = Path("/proc/net/tcp").read_text().splitlines()[1:]
-    (row,) = [
+    listeners = [
         x.split()
         for x in sockets
         if x.split()[3] == "0A" and int(x.split()[1].split(":")[1], 16) == port
     ]
-    require(row[7] == "0" and row[1].split(":")[0] in ("00000000", "0100007F") and int(row[9]) > 0)
+    require(len(listeners) == 1)
+    row = listeners[0]
+    # /proc/net/tcp renders the IPv4 address as a native-endian word.
+    loopback = int.from_bytes(socket.inet_aton("127.0.0.1"), sys.byteorder)
+    require(row[7] == "0" and int(row[1].split(":")[0], 16) == loopback and int(row[9]) > 0)
     return row[9]
 
 

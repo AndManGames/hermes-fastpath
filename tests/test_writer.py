@@ -1,6 +1,7 @@
 """Offline checks at both authorization boundaries. No service or account required."""
 
 import json
+import sys
 from contextlib import closing
 from dataclasses import replace
 from time import monotonic
@@ -12,12 +13,49 @@ from fastpath.config import Settings
 from fastpath.core import Request
 
 from mutation.gate import Refuse, ledger, mark, provision, reserve
-from mutation.service import authorize, unique
+from mutation.service import authorize, listener, unique
 from mutation.usage import summarize
 
 OPTIONS = dict(list_id=2, senders=["fixture"], chats=["fixture"], writer_actions=["add"])
 TEXT = "Setze zwei Packungen Reis auf die Einkaufsliste."
 SOURCE = ("gadget", "fixture", "fixture")
+
+
+@pytest.mark.parametrize(
+    "address,uid,inode,allowed",
+    [
+        ("0100007F", 0, 10, True),
+        ("00000000", 0, 10, False),
+        ("010200C0", 0, 10, False),
+        ("0100007F", 1000, 10, False),
+        ("0100007F", 0, 0, False),
+    ],
+)
+def test_listener_requires_root_owned_ipv4_loopback(monkeypatch, address, uid, inode, allowed):
+    from pathlib import Path
+
+    def table(path):
+        assert path.as_posix().startswith("/proc/net/tcp")
+        word = int.from_bytes(bytes.fromhex(address), "little")
+        local = word.to_bytes(4, sys.byteorder).hex().upper()
+        return f"header\n0: {local}:1F90 remote 0A queues timer retry {uid} timeout {inode}\n"
+
+    monkeypatch.setattr(Path, "read_text", table)
+    if allowed:
+        assert listener(8080) == str(inode)
+    else:
+        with pytest.raises(Refuse):
+            listener(8080)
+
+
+@pytest.mark.parametrize("count", [0, 2])
+def test_listener_refuses_missing_or_ambiguous_endpoint(monkeypatch, count):
+    from pathlib import Path
+
+    row = "0: 0100007F:1F90 remote 0A queues timer retry 0 timeout 10\n"
+    monkeypatch.setattr(Path, "read_text", lambda path: "header\n" + count * row)
+    with pytest.raises(Refuse):
+        listener(8080)
 
 
 def test_local_statistics_never_echo_unknown_messages():
