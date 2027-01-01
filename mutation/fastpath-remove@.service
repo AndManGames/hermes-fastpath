@@ -1,0 +1,34 @@
+[Unit]
+Description=FastPath single conditional Grocy row removal
+
+[Service]
+User=grocy
+Group=grocy
+LoadCredential=removal:/etc/fastpath-writer/removal
+StandardInput=socket
+StandardOutput=null
+StandardError=null
+ExecStart=/usr/bin/python3 -IBS /opt/fastpath/mutation/remove_service.py
+RuntimeMaxSec=8s
+MemoryMax=96M
+LimitCORE=0
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateNetwork=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=tmpfs
+ProtectSystem=strict
+BindPaths=/var/lib/grocy/data
+ReadWritePaths=/var/lib/grocy/data
+ProtectProc=invisible
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallFilter=~@mount @reboot @swap @privileged @debug socket socketpair connect
+SystemCallErrorNumber=EPERM

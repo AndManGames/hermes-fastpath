@@ -9,6 +9,7 @@ from .fastpath.admission import Admissions
 from .fastpath.application import build
 from .fastpath.config import Settings
 from .fastpath.core import Request, Router, log, transcript
+from .fastpath.writer import shopping_change
 
 plugin = Plugin()
 _active: dict[int, tuple[Admissions, Router]] = {}
@@ -42,7 +43,11 @@ def setup(ctx: SetupContext) -> None:
         _active.pop(identity, None)
 
     ctx.on_cleanup(cleanup)
-    log.info("Hermes FastPath active; writes=False version=%s", __version__)
+    log.info(
+        "Hermes FastPath active; external writer=%s version=%s",
+        bool(settings.writer_actions),
+        __version__,
+    )
 
 
 @plugin.on(gateway.admitted)
@@ -93,5 +98,9 @@ def before_start(ctx: HookContext, event: TurnInput) -> BlockTurn | None:
         )
         return None
     request = Request(receipt.message_id, lambda: gate.closed.is_set() or interrupted())
+    if gate.settings.writer_actions:
+        result = shopping_change(gate, receipt, event.user_message, request)
+        if result is not None:
+            return BlockTurn(result)
     reply = router.route(event.user_message, request)
     return BlockTurn(reply) if reply else None

@@ -1,0 +1,13 @@
+[Unit]
+Description=FastPath admitted Grocy commands
+
+[Socket]
+ListenStream=/run/fastpath-writer.sock
+SocketUser=hermes-gateway
+SocketMode=0600
+Accept=yes
+MaxConnections=3
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

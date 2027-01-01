@@ -58,7 +58,7 @@ Tested with Hermes Agent v1.1.1, SDK 0.1.0-beta and Gadget. Standalone: CPython 
 3. Try **What time is it?** and **What is 20% of 80?** on an admitted device. Grocy is optional.
 
 > [!IMPORTANT]
-> **Only FastPath is read-only.** A miss or failed read can reach the model and tools with their own permissions. Hermes prepares the provider first, so a quota limit can stop even a clock request. This is not an offline gateway. [Security and privacy](../SECURITY.md)
+> **FastPath is read-only by default.** Development source has an [optional isolated Grocy writer](../mutation/README.md), not included in Alpha.4. A miss or failed read can reach the model and tools with their own permissions. Hermes prepares the provider first, so a quota limit can stop even a clock request. This is not an offline gateway. [Security and privacy](../SECURITY.md)
 
 ## Supported commands
 

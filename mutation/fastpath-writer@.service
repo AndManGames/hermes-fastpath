@@ -1,0 +1,28 @@
+[Unit]
+Description=FastPath one Grocy command
+
+[Service]
+User=fastpath-writer
+Group=fastpath-writer
+LoadCredential=policy:/etc/fastpath-writer/policy
+StandardInput=socket
+StandardOutput=null
+StandardError=journal
+ExecStart=/usr/bin/python3 -IBS /opt/fastpath/mutation/service.py
+RuntimeMaxSec=40s
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/fastpath-writer/ledger
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost

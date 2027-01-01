@@ -6,7 +6,7 @@ Ask for the time, calculate a percentage or read a shopping list without waiting
 
 **What “skip” means:** a successful FastPath execution skips main LLM inference and spends no inference tokens on that answer. It does **not** make Hermes offline. In the tested Hermes gateway, an exhausted model-provider quota stopped a transcribed request **before** the plugin ran. The host can still use network services, auxiliary models and later conversation history.
 
-**Read-only applies to FastPath alone.** A miss, disabled command, missing admission, failed read or unavailable plugin can reach Standard Hermes with the original input, including tools and MCP integrations with their own permissions. Restrict those separately. A device is not a verified speaker. Read [Security](SECURITY.md) before enabling private reads.
+**Alpha.4 is read-only.** Development source remains read-only by default but can delegate explicit commands to an [optional isolated Grocy writer](mutation/README.md). A miss, disabled command, missing admission, failed read or unavailable plugin can reach Standard Hermes with the original input, including tools and MCP integrations with their own permissions. Restrict those separately. A device is not a verified speaker. Read [Security](SECURITY.md) before enabling private reads.
 
 | Capability | Deutsch | English |
 |---|---|---|

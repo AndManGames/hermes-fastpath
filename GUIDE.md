@@ -77,6 +77,10 @@ The published Alpha.4 ZIP does not include `grocy.contains`. In the development 
 
 Try “Is tea on my shopping list?”, “Are peas on our shopping list?” or “Sind Nudeln auf der Einkaufsliste?” using a catalog name or a verified alias. FastPath checks fresh lists, rows and products. Only an open row linked to that product on the selected list counts. A known, active product with no matching open row gets a negative answer only if all open rows can be accounted for. Free text and missing links cannot prove absence. Unknown or ambiguous names get an uncertain answer, not a guess. No unrelated notes are spoken. Unsupported phrasing and disabled intents still fall through to Hermes.
 
+### Optional Grocy writer (development source, Linux only)
+
+Leave `writer_actions` unset for read-only behavior. `writes: true` remains invalid. The separate [writer setup and recovery guide](mutation/README.md) covers German Gadget commands, independent permissions, durable replay protection and verification. Do not enable delegation on a shared or untrusted gateway. Personal rules cannot grant it.
+
 ## Personal Command Packs
 
 Try the [quick start](README.md) or inspect `fp --help`, `fp intent list`, `fp pack list`, `fp rule list`. Use `fp teach` interactively; choose language, phrase and existing intent. Private reads require acknowledgement. Teaching saves a **draft**. Typed sentences need a framed `{product}` or a final `{expression}` after a fixed prefix. Simple `[optional words]` and `(one|another)` are supported, not regexes or code.

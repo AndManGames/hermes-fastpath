@@ -41,7 +41,7 @@ Set `export PYTHONPATH="$PWD/.scratch/hermes"` in Bash or `$env:PYTHONPATH = (Re
 
 ```sh
 python -B -c "from hermes_sdk.testing import TestHost"
-python -B -m pytest -q tests .github/test_repository.py --cov=fastpath --cov-fail-under=90
+python -B -m pytest -q tests .github/test_repository.py --cov=plugin/hermes-fastpath/fastpath --cov-fail-under=90
 ```
 
 [CI](workflows/ci.yml) runs the suite on Windows and Linux for each supported Python minor, including admission, read-only transport, parser contrasts, teaching, storage, permissions, installation and rollback. Formatting and strict typing run on 3.14. One OS-specific test and the private legacy upgrade fixture are expected skips per public run. Full Hermes delivery, hardware, real credentials and the private upgrade fixture are **not** public CI jobs.

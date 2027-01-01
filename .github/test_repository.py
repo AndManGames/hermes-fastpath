@@ -68,6 +68,17 @@ def test_local_links_and_issue_forms():
             assert len(ids) == len(set(ids)) > 0
 
 
+def test_ci_measures_runtime_by_path_for_both_sdk_and_standalone_imports():
+    workflow = yaml.safe_load((HERE / "workflows/ci.yml").read_bytes())
+    commands = [
+        step["run"] for step in workflow["jobs"]["test"]["steps"] if "--cov=" in step.get("run", "")
+    ]
+    assert len(commands) == 2
+    for command in commands:
+        assert "--cov=plugin/hermes-fastpath/fastpath " in command
+        assert "--cov-fail-under=90" in command
+
+
 def test_owner_gate_cannot_override_ci():
     def rule(name, target, ref):
         obj = json.loads((HERE / "rulesets" / f"{name}.json").read_bytes())
