@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/AndManGames/hermes-fastpath/actions/workflows/ci.yml"><img alt="CI on main" src="https://github.com/AndManGames/hermes-fastpath/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/AndManGames/hermes-fastpath/releases/tag/v0.1.0-alpha.4"><img alt="Prerelease v0.1.0-alpha.4" src="https://img.shields.io/badge/release-v0.1.0--alpha.4-8250df"></a>
+  <a href="https://github.com/AndManGames/hermes-fastpath/releases/tag/v0.1.0-alpha.5"><img alt="Prerelease v0.1.0-alpha.5" src="https://img.shields.io/badge/release-v0.1.0--alpha.5-8250df"></a>
   <a href="../GUIDE.md"><img alt="Standalone Python 3.11 to 3.14" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-27669c"></a>
   <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-087965"></a>
 </p>
@@ -49,16 +49,16 @@ The calculator **executes** the first request. The second **matches** the clock 
 
 ## Quick start
 
-**[Download v0.1.0-alpha.4](https://github.com/AndManGames/hermes-fastpath/releases/tag/v0.1.0-alpha.4) · [Installation guide](../GUIDE.md#verify-first)**
+**[Download v0.1.0-alpha.5](https://github.com/AndManGames/hermes-fastpath/releases/tag/v0.1.0-alpha.5) · [Installation guide](../GUIDE.md#verify-first)**
 
 Tested with Hermes Agent v1.1.1, SDK 0.1.0-beta and Gadget. Standalone: CPython 3.11–3.14. Full Windows host checks: 3.14. Use the verified ZIP below. Native Git installation from `plugin/hermes-fastpath` has been tested separately; this does not mean FastPath is listed in the Marketplace.
 
-1. Download `hermes-fastpath-0.1.0-alpha.4.zip` and `SHA256SUMS`, not GitHub's generated source archives. Verify the checksum **before extracting**.
+1. Download `hermes-fastpath-0.1.0-alpha.5.zip` and `SHA256SUMS`, not GitHub's generated source archives. Verify the checksum **before extracting**.
 2. Follow the guide to select a private profile, stop Hermes, verify backups, install, enable and restart. It also defines the `fp` shell shortcut.
 3. Try **What time is it?** and **What is 20% of 80?** on an admitted device. Grocy is optional.
 
 > [!IMPORTANT]
-> **FastPath is read-only by default.** Development source has an [optional isolated Grocy writer](../mutation/README.md), not included in Alpha.4. A miss or failed read can reach the model and tools with their own permissions. Hermes prepares the provider first, so a quota limit can stop even a clock request. This is not an offline gateway. [Security and privacy](../SECURITY.md)
+> **FastPath is read-only by default.** German mutations need the [separate Linux writer ZIP and explicit grants](../mutation/README.md). Native installation does not install these services. Device authorization does not identify a speaker. A miss or failed read can reach the model and tools with their own permissions. Hermes prepares the provider first, so a quota limit can stop even a clock request. This is not an offline gateway. [Security and privacy](../SECURITY.md)
 
 ## Supported commands
 
@@ -70,9 +70,9 @@ Tested with Hermes Agent v1.1.1, SDK 0.1.0-beta and Gadget. Standalone: CPython 
 | Calculate | What is 20% of 80? | Was ist 5 mal 3? |
 | Shopping list | Read my shopping list. | Was steht auf meiner Einkaufsliste? |
 | Stock | How much milk do we have in stock? | Wie viel Milch haben wir auf Lager? |
-| On the list? (development only) | Is tea on my shopping list? | Sind Nudeln auf der Einkaufsliste? |
+| On the list? | Is tea on my shopping list? | Sind Nudeln auf der Einkaufsliste? |
 
-[Shopping-list membership](../GUIDE.md#shopping-list-membership-in-development-source-only) is not part of the Alpha.4 ZIP. It checks a single product without reading out unrelated items.
+[Shopping-list membership](../GUIDE.md#shopping-list-membership) checks a single product without reading out unrelated items.
 
 **Optional Grocy reads** send direct network GET requests outside Hermes tool approval. Hermes supplies the active profile's `GROCY_URL` and `GROCY_API_KEY`. Use a trusted HTTPS endpoint: HTTP exposes the key and data.
 

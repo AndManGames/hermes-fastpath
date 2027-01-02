@@ -39,7 +39,7 @@ def test_scope_and_no_registration(tmp_path, monkeypatch):
     assert not hasattr(Grocy, "_change")
     assert not Path("plugin/hermes-fastpath/fastpath/journal.py").exists()
     assert "Read-only" in router.route("Add tea to my shopping list.")
-    assert __version__ == "0.1.0-alpha.5.dev.0"
+    assert __version__ == "0.1.0-alpha.5"
     for options in (
         {"writes": True, "list_id": 2, "senders": ["test"]},
         {"intents": ["tool.run"]},

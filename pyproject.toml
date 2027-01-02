@@ -1,6 +1,6 @@
 [project]
 name = "hermes-fastpath"
-version = "0.1.0a5.dev0"
+version = "0.1.0a5"
 description = "Deterministic bilingual intent routing for Hermes Agent"
 requires-python = ">=3.11,<3.15"
 license = "MIT"

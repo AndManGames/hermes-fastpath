@@ -1,4 +1,4 @@
-# Hermes FastPath · 0.1.0-alpha.4
+# Hermes FastPath · 0.1.0-alpha.5
 
 **Skip the LLM. Not the intelligence.**
 
@@ -6,7 +6,7 @@ Ask for the time, calculate a percentage or read a shopping list without waiting
 
 **What “skip” means:** a successful FastPath execution skips main LLM inference and spends no inference tokens on that answer. It does **not** make Hermes offline. In the tested Hermes gateway, an exhausted model-provider quota stopped a transcribed request **before** the plugin ran. The host can still use network services, auxiliary models and later conversation history.
 
-**Alpha.4 is read-only.** Development source remains read-only by default but can delegate explicit commands to an [optional isolated Grocy writer](mutation/README.md). A miss, disabled command, missing admission, failed read or unavailable plugin can reach Standard Hermes with the original input, including tools and MCP integrations with their own permissions. Restrict those separately. A device is not a verified speaker. Read [Security](SECURITY.md) before enabling private reads.
+**Alpha.5 is read-only by default.** It can delegate explicit commands to an [optional isolated Grocy writer](mutation/README.md). A miss, disabled command, missing admission, failed read or unavailable plugin can reach Standard Hermes with the original input, including tools and MCP integrations with their own permissions. Restrict those separately. A device is not a verified speaker. Read [Security](SECURITY.md) before enabling private reads.
 
 | Capability | Deutsch | English |
 |---|---|---|
@@ -15,6 +15,7 @@ Ask for the time, calculate a percentage or read a shopping list without waiting
 | `clock.weekday` | Welcher Wochentag ist heute? | What day of the week is it? |
 | `calculator.calculate` | Was ist 5 mal 3? | What is 20% of 80? |
 | `grocy.list` | Was steht auf meiner Einkaufsliste? | Read my shopping list. |
+| `grocy.contains` | Sind Nudeln auf der Einkaufsliste? | Is tea on my shopping list? |
 | `grocy.stock` | Wie viel Milch haben wir auf Lager? | How much milk do we have in stock? |
 
 **Optional Grocy access:** FastPath gets `GROCY_URL` and `GROCY_API_KEY` from Hermes for the active profile. It sends the key directly to that endpoint in network GET requests, outside Hermes tool approval. Use trusted HTTPS: HTTP exposes the key and data. Grocy may return other lists before FastPath filters the response.
@@ -43,9 +44,9 @@ A successful read or an explicit local refusal returns an SDK `BlockTurn` with n
 
 ## Quick start
 
-Target: Hermes Agent v1.1.1, SDK 0.1.0-beta, Gadget. Tested offline on Windows x64 (both isolation modes, CPython 3.14); standalone runtime and CLI target CPython 3.11–3.14. Alpha.4 candidates ran on Linux ARM64; see the scope of the field observations below. No new runtime service. Use the verified source ZIP below. The tested native Git install uses `plugin/hermes-fastpath`; the repository root is not the plugin directory. This is not a Marketplace listing. Don't mix installation methods in one profile.
+Target: Hermes Agent v1.1.1, SDK 0.1.0-beta, Gadget. Tested offline on Windows x64 (both isolation modes, CPython 3.14); standalone runtime and CLI target CPython 3.11–3.14. Alpha.4 candidates ran on Linux ARM64; see the scope of the field observations below. No new service for reads. Neither native installation nor the plugin ZIP installs the optional Linux services. For German list additions, exact removals and selected inventory changes, use the separate `hermes-fastpath-writer-0.1.0-alpha.5.zip` and [operator guide](mutation/README.md) (Grocy 4.7.1 only). The tested native Git install uses `plugin/hermes-fastpath`; the repository root is not the plugin directory. This is not a Marketplace listing. Don't mix installation methods in one profile.
 
-1. Follow [Install and operate](GUIDE.md#verify-first) to verify the [release ZIP and checksum](https://github.com/AndManGames/hermes-fastpath/releases/tag/v0.1.0-alpha.4), bind `fp` to one profile, stop Hermes, verify backups and install. Enable `hermes-fastpath`, restart deliberately and ask **Wie spät ist es?** on an admitted device.
+1. Follow [Install and operate](GUIDE.md#verify-first) to verify the [release ZIP and checksum](https://github.com/AndManGames/hermes-fastpath/releases/tag/v0.1.0-alpha.5), bind `fp` to one profile, stop Hermes, verify backups and install. Enable `hermes-fastpath`, restart deliberately and ask **Wie spät ist es?** on an admitted device.
 2. In your private shell, preview and teach another way to ask. These commands do not call Hermes, a model or Grocy:
 
 ```text
@@ -74,7 +75,7 @@ fp test --active "Kitchen clock check"
 
 Median paired time saved: **2.873 seconds**. The speedup is the median of the 50 individual latency ratios, not the ratio of the two medians. On **four unmatched control pairs**, both modes used the model. FastPath was slower in three (median 175 ms slower). This small control group cannot separate routing overhead from provider variability.
 
-These are text results for this configuration, not voice timings, household coverage or a guarantee on other systems. [Report and charts](benchmarks/d05/main-01/README.md) · [Protocol](benchmarks/d05/main-01/protocol.md) · [Trials](benchmarks/d05/main-01/trials.jsonl) · [Usage](benchmarks/d05/main-01/usage.jsonl) · [Analysis](benchmarks/d05/analyze.py) · [Reproduce offline](benchmarks/d05/main-01/README.md#reproduce-the-analysis-without-credentials)
+These are text results for this configuration, not voice timings, household coverage or a guarantee on other systems. [Report, charts and offline reproduction](https://github.com/AndManGames/hermes-fastpath/blob/a59d124d85269c83eb05954fd515a967d4a1b460/benchmarks/d05/main-01/README.md) · [Protocol and trial data](https://github.com/AndManGames/hermes-fastpath/tree/a59d124d85269c83eb05954fd515a967d4a1b460/benchmarks/d05/main-01)
 
 ## Known limitations
 
@@ -109,7 +110,7 @@ Warm recognition p95: with rules loaded, 95% of measured recognition operations 
 - Windows x64, CPython 3.14.10: **43.8 µs** (median of three processes' p95 values).
 - Raspberry Pi 3 Model B, ARM64, CPython 3.14.9: **603.5 µs** (603.488 µs, one isolated run). The earlier RC1 ARM64 p95 was **0.602 ms**.
 
-Reproduce with `python -IB benchmarks/d03/perf.py`. This excludes gateway, network, Grocy, action execution, speech processing and playback.
+Reproduce from a source checkout, not the plugin ZIP, with `python -IB benchmarks/d03/perf.py`. This excludes gateway, network, Grocy, action execution, speech processing and playback.
 
 ### Synthetic recognition coverage
 

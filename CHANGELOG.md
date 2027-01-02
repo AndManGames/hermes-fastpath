@@ -1,3 +1,10 @@
+# Hermes FastPath 0.1.0-alpha.5
+
+- Ask whether a product is on the selected shopping list in German or English, with singular/plural recognition and personal `{product}` rules (#14). Review the new default `grocy.contains` read if you enable Grocy without an intent allowlist.
+- Optional `gadget_local_grocy` keeps recognized failed Gadget reads and certain ambiguous German list references local without retrying (#16). This is not a general fallback filter.
+- Separate Linux writer for German Gadget list additions, exact whole-row removal and selected inventory purchase/consumption (#15). Bounded quantities, independent grants, duplicate checks, durable replay protection, verified outcomes, uncertainty fencing and local outcome counts. Concurrent manual edits can still duplicate a row.
+- The plugin alone remains read-only by default. No speaker authentication, automatic writer installation or provider independence. See [upgrade and rollback](GUIDE.md) before switching from Alpha.4.
+
 # Hermes FastPath 0.1.0-alpha.4 — First Public Alpha
 
 **Skip the LLM. Not the intelligence.**
